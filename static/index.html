@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poonawalla Fincorp | LoanWizard</title>
+  <script src="https://unpkg.com/@daily-co/daily-js"></script>
+  <style>
+    :root{--b900:#083b87;--b800:#0b4ea2;--b700:#1e63bd;--b100:#eef4ff;--s900:#10213c;--s700:#41546f;--s500:#70839d;--s100:#eef2f7;--ok:#1d8a5b;--warn:#d18b1f;--bad:#c23a3a;--orange:#d67820;--purple:#6a45d4;--white:#fff;--shadow:0 18px 38px rgba(8,59,135,.12)}
+    *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Trebuchet MS",sans-serif;color:var(--s900);background:linear-gradient(180deg,#edf5ff 0,#f8fbff 45%,#eef3f9 100%)}code{font-family:Consolas,monospace}
+    .shell{width:min(1440px,calc(100vw - 24px));margin:18px auto 32px}.hero{background:linear-gradient(135deg,rgba(8,59,135,.96),rgba(30,99,189,.94));color:#fff;border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+    .hero-top,.card-head,.actions,.chips,.steps,.tabs{display:flex;gap:12px;flex-wrap:wrap}.hero-top,.card-head{justify-content:space-between}.brand h1{margin:0 0 8px;font-size:clamp(1.9rem,3vw,2.75rem)}.brand p{margin:0;max-width:760px;opacity:.88;line-height:1.6}
+    .hero-pill,.chip,.decision,.source{border-radius:999px;padding:8px 12px;font-size:.82rem;font-weight:700}.hero-pill,.chip.info{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);color:#fff}.chip.success{background:rgba(29,138,91,.12);color:var(--ok)}.chip.warn{background:rgba(209,139,31,.14);color:var(--warn)}.chip.bad{background:rgba(194,58,58,.14);color:var(--bad)}
+    .steps{margin-top:22px}.step{flex:1 1 220px;border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}.step span{display:block;font-size:.78rem;text-transform:uppercase;opacity:.78;margin-bottom:6px}.step.active{background:rgba(255,255,255,.22)}.step.done{background:rgba(82,182,136,.22)}
+    .screen{display:none;margin-top:22px}.screen.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:rgba(255,255,255,.92);border:1px solid rgba(11,78,162,.08);border-radius:24px;box-shadow:var(--shadow);padding:20px}.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}.col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+    .card h2,.card h3{margin:0 0 12px;color:var(--b900);font-size:1.08rem}.sub{color:var(--s500);font-size:.92rem;line-height:1.5}.actions{margin-top:12px}button{border:none;border-radius:12px;padding:11px 16px;font-size:.95rem;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--b800),var(--b700));color:#fff;box-shadow:0 8px 18px rgba(11,78,162,.22)}button.secondary{background:var(--b100);color:var(--b900);box-shadow:none;border:1px solid rgba(11,78,162,.12)}button.ghost{background:rgba(11,78,162,.06);color:var(--b800);box-shadow:none}button.warn{background:linear-gradient(135deg,#e9a42c,#d77f18)}button.bad{background:linear-gradient(135deg,#d95454,#bb2f2f)}button:disabled{opacity:.55;cursor:not-allowed}
+    input,textarea{width:100%;border:1px solid rgba(16,33,60,.12);border-radius:12px;padding:12px 14px;font:inherit;background:#fff}label{display:block;margin-bottom:8px;font-weight:700;color:var(--s700)}.status{margin-top:12px;font-size:.93rem;color:var(--s500);min-height:1.2em}.status.success{color:var(--ok)}.status.error{color:var(--bad)}.status.warn{color:var(--warn)}
+    .json{margin:0;padding:14px;border-radius:14px;background:#0f1d36;color:#d7e6ff;overflow:auto;font-size:.83rem;line-height:1.55;max-height:280px}.list{display:grid;gap:10px}.detail{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(16,33,60,.08);font-size:.94rem}.detail:last-child{border-bottom:none}.detail strong{text-align:right;max-width:58%;word-break:break-word}
+    .meter{margin-top:14px}.meter-row{display:flex;justify-content:space-between;font-size:.9rem;color:var(--s700);margin-bottom:8px}.track{width:100%;height:12px;border-radius:999px;background:var(--s100);overflow:hidden}.fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#6db9ff,var(--b800));width:0}.fill.low{background:linear-gradient(90deg,#3fd18a,#159a57)}.fill.medium{background:linear-gradient(90deg,#f2c84f,#d7921e)}.fill.high{background:linear-gradient(90deg,#f28d4f,#d4541f)}.fill.very_high{background:linear-gradient(90deg,#f27272,#b92f2f)}
+    .video{border-radius:22px;overflow:hidden;background:linear-gradient(160deg,rgba(8,59,135,.94),rgba(16,33,60,.92));min-height:420px;position:relative;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.85)}#dailyFrameHost,.placeholder{width:100%;min-height:420px}.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center}.avatar{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:1.9rem;font-weight:700}.overlay{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;font-size:.82rem}
+    .viewer,.timeline{display:grid;gap:12px;max-height:540px;overflow:auto;padding-right:6px}.seg,.event{border-radius:16px;border:1px solid rgba(11,78,162,.08);padding:14px;background:#f9fbff}.seg.highlight{border-color:rgba(11,78,162,.28);box-shadow:0 10px 22px rgba(11,78,162,.1)}.seg-head,.event-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;color:var(--s500)}.speaker{font-weight:800;color:var(--b900);text-transform:capitalize}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{display:inline-flex;border-radius:999px;padding:6px 10px;font-size:.78rem;font-weight:700;color:#fff}.tag.stt{background:#2274d1}.tag.cv{background:#178f56}.tag.llm{background:var(--purple)}.tag.rules{background:var(--orange)}.tag.system{background:#6c7d93}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid rgba(16,33,60,.08);vertical-align:top}th{color:var(--s500);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}.flag{background:rgba(194,58,58,.05)}
+    .source{display:inline-block;color:#fff;padding:6px 9px;font-size:.76rem}.source.stt{background:#2274d1}.source.cv{background:#178f56}.source.llm{background:var(--purple)}.source.rules{background:var(--orange)}.source.system,.source.frontend,.source.bureau{background:#6c7d93}
+    .decision{display:inline-flex;align-items:center;justify-content:center;min-width:180px;padding:12px 18px;border-radius:16px;text-transform:uppercase;letter-spacing:.06em}.decision.eligible{background:rgba(29,138,91,.12);color:var(--ok)}.decision.conditionally_eligible{background:rgba(209,139,31,.14);color:var(--warn)}.decision.manual_review{background:rgba(214,120,32,.16);color:var(--orange)}.decision.ineligible{background:rgba(194,58,58,.14);color:var(--bad)}
+    details{border-radius:12px;background:rgba(16,33,60,.03);padding:10px 12px}details summary{cursor:pointer;font-weight:700;color:var(--b900)}
+    .tab{border:none;border-radius:12px;padding:10px 14px;background:transparent;box-shadow:none;color:var(--s700)}.tab.active{background:#fff;color:var(--b900);box-shadow:0 10px 18px rgba(11,78,162,.1)}.panel{display:none}.panel.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{background:linear-gradient(180deg,#fff,#f6faff);border-radius:18px;border:1px solid rgba(11,78,162,.08);padding:16px}.stat span{display:block;font-size:.78rem;text-transform:uppercase;color:var(--s500);margin-bottom:8px}.stat strong{font-size:1.6rem;color:var(--b900)}
+    .funnel{display:grid;gap:12px}.frow{display:grid;grid-template-columns:180px 1fr 72px;gap:12px;align-items:center}.ftrack{width:100%;height:16px;border-radius:999px;background:var(--s100);overflow:hidden}.ffill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--b700),#74b3ff);width:0}
+    .progress-panel{margin-top:18px;background:rgba(255,255,255,.94);border:1px solid rgba(11,78,162,.08);border-radius:24px;box-shadow:var(--shadow);padding:18px 20px}.progress-panel h3{margin:0 0 12px;color:var(--b900)}.progress-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.progress-stage{border-radius:18px;border:1px solid rgba(11,78,162,.08);background:linear-gradient(180deg,#fff,#f7fbff);padding:14px}.progress-stage strong{display:block;color:var(--b900);margin-bottom:6px}.progress-stage .sub{margin:0;font-size:.86rem}.progress-stage .meta{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:var(--s500);margin-top:10px}.progress-stage .icon{font-size:1.1rem;margin-right:8px}
+    @media (max-width:1100px){.col-3,.col-4,.col-5,.col-6,.col-7,.col-8{grid-column:span 12}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.frow{grid-template-columns:1fr}}
+    @media (max-width:720px){.shell{width:min(100vw - 16px,100%);margin-top:8px}.hero{border-radius:22px;padding:18px}.detail{flex-direction:column;gap:6px}.detail strong{max-width:none;text-align:left}.actions{flex-direction:column}.actions button{width:100%}.stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <h1>Poonawalla Fincorp LoanWizard</h1>
+          <p>Video-call-based onboarding, deterministic fraud checks, explainable decisioning, and operator-ready review in one hackathon-grade flow.</p>
+        </div>
+        <div class="chips">
+          <div class="hero-pill" id="heroSession">Session: Not started</div>
+          <div class="hero-pill" id="heroMode">Mode: Mock fallback</div>
+          <div class="hero-pill" id="heroDecision">Decision: Pending</div>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step active"><span>1</span><strong>Secure Entry</strong></div>
+        <div class="step"><span>2</span><strong>Live Capture</strong></div>
+        <div class="step"><span>3</span><strong>Assessment</strong></div>
+        <div class="step"><span>4</span><strong>Operator Review</strong></div>
+      </div>
+    </header>
+
+    <section class="progress-panel" id="progressPanel" style="display:none">
+      <h3>Live Processing Status</h3>
+      <div class="progress-stages" id="progressStages"></div>
+    </section>
+
+    <section class="screen active" id="screen-link">
+      <div class="grid">
+        <div class="card col-5">
+          <div class="card-head"><div><h2>Secure Link Intake</h2><div class="sub">Generate a test link, paste an existing token, and start the onboarding session.</div></div></div>
+          <label for="tokenInput">Secure token</label>
+          <input id="tokenInput" placeholder="Paste a token from /admin/generate-link" />
+          <div class="actions"><button id="generateLinkBtn" class="secondary">Generate Test Link</button><button id="startSessionBtn">Start Session</button></div>
+          <div class="status" id="linkStatus"></div>
+        </div>
+        <div class="card col-7">
+          <div class="card-head"><div><h2>Bootstrap Payload</h2><div class="sub">Room provider, feature flags, and consent notice returned by <code>/session/start</code>.</div></div><div class="chips"><span class="chip info" id="roomModePill">Awaiting bootstrap</span></div></div>
+          <pre class="json" id="sessionBootstrap">No session started yet.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-session">
+      <div class="grid">
+        <div class="card col-4">
+          <div class="card-head"><div><h2>Consent & Metadata</h2><div class="sub">Consent stays explicit. Daily mode records browser audio; mock mode keeps the scripted fallback.</div></div><div class="chips"><span class="chip info" id="modeBadge">Mock interview</span><span class="chip info" id="consentState">Consent pending</span></div></div>
+          <div class="list" id="sessionFacts"></div>
+          <div class="actions"><button id="grantConsentBtn" class="secondary">Use Consent Script</button><button id="captureGeoBtn" class="secondary">Capture Geo Metadata</button><button id="forceMockBtn" class="ghost">Use Demo Fallback</button></div>
+          <div class="status" id="metadataStatus"></div>
+          <pre class="json" id="metadataOutput">Geo metadata not captured yet.</pre>
+        </div>
+        <div class="card col-8">
+          <div class="card-head"><div><h2>Video & Interview Surface</h2><div class="sub">Auto-detects real Daily rooms. If the room is mock or forced to fallback, the scripted interview remains available.</div></div><div class="chips"><span class="chip info" id="videoProvider">Provider unknown</span><span class="chip info" id="uploadPill">No audio uploaded</span></div></div>
+          <div class="video"><div id="dailyFrameHost"></div><div class="placeholder" id="videoPlaceholder"><div class="avatar">PF</div><div id="videoText">Start a session to initialise the mock interview or real Daily room.</div></div><div class="overlay" id="videoNote">Awaiting session bootstrap</div></div>
+          <div class="actions"><button id="joinCallBtn">Join Daily Call</button><button id="startRecordingBtn" class="secondary">Start Recording</button><button id="stopRecordingBtn" class="warn">Stop Recording</button><button id="endCallBtn" class="bad">End Call & Upload</button><button id="runInterviewBtn" class="secondary">Run Mock Interview</button></div>
+          <div class="actions"><button id="captureFrameBtn" class="secondary">Capture Face Frame (GCP Vision + Gemini)</button><button id="startVideoBtn" class="secondary">Start Video Recording</button><button id="stopVideoBtn" class="warn">Stop &amp; Upload Video</button><button id="recordMicBtn" class="secondary">Record Mic Audio (GCP STT)</button><button id="stopMicBtn" class="warn">Stop Mic &amp; Upload</button></div>
+          <video id="localCamPreview" autoplay muted playsinline style="display:none;width:100%;max-width:280px;border-radius:12px;margin-top:8px"></video>
+          <img id="capturedFramePreview" alt="Captured face frame" style="display:none;width:100%;max-width:180px;border-radius:12px;margin-top:8px;border:1px solid #1f2a44" />
+          <canvas id="frameCaptureCanvas" style="display:none"></canvas>
+          <div class="chips" style="margin-top:8px"><span class="chip info" id="cvCapturePill">No face frame captured</span><span class="chip info" id="videoCapturePill">Video idle</span><span class="chip info" id="micCapturePill">Mic idle</span></div>
+          <div class="status" id="interviewStatus"></div>
+          <pre class="json" id="interviewPreview">No transcript uploaded yet.</pre>
+        </div>
+        <div class="card col-12">
+          <div class="card-head"><div><h2>Extraction</h2><div class="sub">Structured fields extracted from transcript, CV, and normalization services.</div></div><div class="actions"><button id="extractApplicationBtn">Extract Application</button><button id="goAssessmentBtn" class="secondary">Continue to Assessment</button></div></div>
+          <div class="grid"><div class="col-5"><div class="list" id="autofillFields"></div><div class="status" id="extractStatus"></div></div><div class="col-7"><pre class="json" id="extractionPayload">Extraction payload will appear here.</pre></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-assessment">
+      <div class="grid">
+        <div class="card col-4">
+          <div class="card-head"><div><h2>Assessment Trigger</h2><div class="sub">Generates bureau, fraud signals, risk scores, deterministic rules, and eligible offers.</div></div></div>
+          <div class="actions"><button id="runAssessmentBtn">Run Assessment</button><button id="viewSummaryBtn" class="secondary">Open Review Screen</button></div>
+          <div class="status" id="assessmentStatus"></div>
+          <div class="chips"><span class="chip info" id="fraudBadge">Fraud flags: 0</span><span class="chip info" id="bandBadge">Risk band: Pending</span></div>
+        </div>
+        <div class="card col-4"><div class="card-head"><div><h2>Decision Snapshot</h2><div class="sub">Fast view of the latest decision output.</div></div></div><pre class="json" id="assessmentDecision">Assessment has not run yet.</pre></div>
+        <div class="card col-4"><div class="card-head"><div><h2>Offer Snapshot</h2><div class="sub">Current offer package returned by the backend.</div></div></div><pre class="json" id="assessmentOffer">No offers generated yet.</pre></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-review">
+      <div class="card">
+        <div class="card-head"><div><h2>Operator Review Console</h2><div class="sub">Professional decision review for judges and operators. Refresh to re-query the latest application summary and operational metrics.</div></div><div class="actions"><button id="openFormBtn" class="secondary">View Application Form</button><button id="refreshSummaryBtn">Refresh Summary</button><button id="refreshAnalyticsBtn" class="secondary">Refresh Analytics</button></div></div>
+        <div class="tabs"><button class="tab active" data-panel="reviewPanel">Application Review</button><button class="tab" data-panel="analyticsPanelWrap">Operations Analytics</button></div>
+        <div class="status" id="summaryStatus"></div>
+      </div>
+      <div class="panel active" id="reviewPanel">
+        <div class="grid">
+          <div class="card col-4" id="applicationPanel"></div>
+          <div class="card col-4" id="sessionPanel"></div>
+          <div class="card col-4" id="riskPanel"></div>
+          <div class="card col-12" id="transcriptPanel"></div>
+          <div class="card col-6" id="signalsPanel"></div>
+          <div class="card col-6" id="offersPanel"></div>
+          <div class="card col-12" id="auditPanel"></div>
+        </div>
+      </div>
+      <div class="panel" id="analyticsPanelWrap">
+        <div class="grid"><div class="card col-12" id="analyticsPanel"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = {
+      token: "",
+      sessionId: null,
+      applicationId: null,
+      roomConfig: null,
+      consentNotice: "",
+      forceMockMode: false,
+      consentArmed: false,
+      metadata: null,
+      lastTranscript: [],
+      lastExtract: null,
+      lastAssessment: null,
+      lastSummary: null,
+      analytics: null,
+      dailyFrame: null,
+      callJoined: false,
+      mediaStream: null,
+      mediaRecorder: null,
+      audioChunks: [],
+      recordedBlob: null,
+      recordedMimeType: "audio/webm",
+      recordingStartedAt: null,
+      recordingStoppedAt: null,
+      recordingDurationMs: 0,
+      pendingUpload: false,
+      cvImageBase64: null,
+      camStream: null,
+      videoRecorder: null,
+      videoChunks: [],
+      videoBlob: null,
+      videoRecording: false,
+      videoMimeType: "video/webm",
+      videoRecordingStartedAt: null,
+      micStream: null,
+      micRecorder: null,
+      micChunks: [],
+      micBlob: null,
+      micMimeType: "audio/webm",
+      micStartedAt: null,
+      micStoppedAt: null,
+      progressSource: null,
+      progressEvents: {}
+    };
+
+    const screens = {
+      link: document.getElementById("screen-link"),
+      session: document.getElementById("screen-session"),
+      assessment: document.getElementById("screen-assessment"),
+      review: document.getElementById("screen-review")
+    };
+
+    const nodes = {
+      heroSession: document.getElementById("heroSession"),
+      heroMode: document.getElementById("heroMode"),
+      heroDecision: document.getElementById("heroDecision"),
+      tokenInput: document.getElementById("tokenInput"),
+      linkStatus: document.getElementById("linkStatus"),
+      sessionBootstrap: document.getElementById("sessionBootstrap"),
+      roomModePill: document.getElementById("roomModePill"),
+      modeBadge: document.getElementById("modeBadge"),
+      consentState: document.getElementById("consentState"),
+      sessionFacts: document.getElementById("sessionFacts"),
+      metadataStatus: document.getElementById("metadataStatus"),
+      metadataOutput: document.getElementById("metadataOutput"),
+      videoProvider: document.getElementById("videoProvider"),
+      uploadPill: document.getElementById("uploadPill"),
+      progressPanel: document.getElementById("progressPanel"),
+      progressStages: document.getElementById("progressStages"),
+      videoPlaceholder: document.getElementById("videoPlaceholder"),
+      videoText: document.getElementById("videoText"),
+      videoNote: document.getElementById("videoNote"),
+      dailyFrameHost: document.getElementById("dailyFrameHost"),
+      localCamPreview: document.getElementById("localCamPreview"),
+      capturedFramePreview: document.getElementById("capturedFramePreview"),
+      frameCaptureCanvas: document.getElementById("frameCaptureCanvas"),
+      cvCapturePill: document.getElementById("cvCapturePill"),
+      videoCapturePill: document.getElementById("videoCapturePill"),
+      micCapturePill: document.getElementById("micCapturePill"),
+      interviewStatus: document.getElementById("interviewStatus"),
+      interviewPreview: document.getElementById("interviewPreview"),
+      autofillFields: document.getElementById("autofillFields"),
+      extractStatus: document.getElementById("extractStatus"),
+      extractionPayload: document.getElementById("extractionPayload"),
+      assessmentStatus: document.getElementById("assessmentStatus"),
+      assessmentDecision: document.getElementById("assessmentDecision"),
+      assessmentOffer: document.getElementById("assessmentOffer"),
+      fraudBadge: document.getElementById("fraudBadge"),
+      bandBadge: document.getElementById("bandBadge"),
+      summaryStatus: document.getElementById("summaryStatus"),
+      applicationPanel: document.getElementById("applicationPanel"),
+      sessionPanel: document.getElementById("sessionPanel"),
+      riskPanel: document.getElementById("riskPanel"),
+      transcriptPanel: document.getElementById("transcriptPanel"),
+      signalsPanel: document.getElementById("signalsPanel"),
+      offersPanel: document.getElementById("offersPanel"),
+      auditPanel: document.getElementById("auditPanel"),
+      analyticsPanel: document.getElementById("analyticsPanel"),
+      openFormBtn: document.getElementById("openFormBtn")
+    };
+
+    function setStatus(node, message, tone = "") {
+      node.textContent = message || "";
+      node.className = tone ? `status ${tone}` : "status";
+    }
+
+    function pretty(value) {
+      return JSON.stringify(value, null, 2);
+    }
+
+    function apiJson(path, options = {}) {
+      return fetch(path, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      }).then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data?.error?.message || "Request failed");
+        return data;
+      });
+    }
+
+    function apiForm(path, formData) {
+      return fetch(path, { method: "POST", body: formData }).then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data?.error?.message || "Upload failed");
+        return data;
+      });
+    }
+
+    function formatPercent(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "N/A";
+      return `${Math.round(Number(value) * 100)}%`;
+    }
+
+    function formatCurrency(value) {
+      if (value === null || value === undefined || value === "") return "N/A";
+      return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value));
+    }
+
+    function formatDateTime(value) {
+      if (!value) return "N/A";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+    }
+
+    function durationBetween(start, end) {
+      if (!start || !end) return "N/A";
+      const ms = new Date(end) - new Date(start);
+      if (!Number.isFinite(ms) || ms < 0) return "N/A";
+      const s = Math.floor(ms / 1000);
+      return `${Math.floor(s / 60)}m ${s % 60}s`;
+    }
+
+    function ts(ms) {
+      const s = Math.floor(ms / 1000);
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    function disconnectProgressStream() {
+      if (state.progressSource) {
+        state.progressSource.close();
+        state.progressSource = null;
+      }
+    }
+
+    function connectProgressStream() {
+      if (!state.sessionId) return;
+      disconnectProgressStream();
+      state.progressEvents = {};
+      nodes.progressStages.innerHTML = "";
+      nodes.progressPanel.style.display = "block";
+      state.progressSource = new EventSource(`/session/${encodeURIComponent(state.sessionId)}/progress/stream`);
+      state.progressSource.onmessage = event => {
+        const data = JSON.parse(event.data);
+        if (data.type === "progress" || data.type === "complete") {
+          renderProgressStage(data.stage, data.status, data.detail || {}, data.timestamp);
+          if (data.type === "complete") disconnectProgressStream();
+        }
+      };
+      state.progressSource.onerror = () => {};
+    }
+
+    function renderProgressStage(stage, status, detail = {}, timestamp = new Date().toISOString()) {
+      state.progressEvents[stage] = { status, detail, timestamp };
+      const order = ["transcript", "extraction", "assessment"];
+      const icons = { transcript: "[T]", extraction: "[X]", assessment: "[A]" };
+      const titles = {
+        transcript: "Transcript",
+        extraction: "Extraction",
+        assessment: "Assessment"
+      };
+      nodes.progressPanel.style.display = "block";
+      nodes.progressStages.innerHTML = order
+        .filter(stageName => state.progressEvents[stageName])
+        .map(stageName => {
+          const item = state.progressEvents[stageName];
+          const detailText = Object.entries(item.detail || {}).map(([key, value]) => `${key}: ${Array.isArray(value) ? value.join(", ") : value}`).join(" | ");
+          return `
+            <div class="progress-stage">
+              <strong><span class="icon">${icons[stageName] || "[ ]"}</span>${titles[stageName] || stageName}</strong>
+              <p class="sub">${item.status.replaceAll("_", " ")}</p>
+              <div class="sub">${detailText || "Waiting for next step."}</div>
+              <div class="meta"><span>${stageName}</span><span>${formatDateTime(item.timestamp)}</span></div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function showScreen(name) {
+      Object.entries(screens).forEach(([key, screen]) => screen.classList.toggle("active", key === name));
+      const order = ["link", "session", "assessment", "review"];
+      const current = order.indexOf(name);
+      document.querySelectorAll(".step").forEach((step, index) => {
+        step.classList.toggle("active", index === current);
+        step.classList.toggle("done", index < current);
+      });
+    }
+
+    function getMode() {
+      const dailyReady = state.roomConfig && state.roomConfig.provider === "daily" && /^https?:\/\//.test(state.roomConfig.room_url || "");
+      if (state.forceMockMode) return "mock";
+      return dailyReady ? "daily" : "mock";
+    }
+
+    function updateHero() {
+      nodes.heroSession.textContent = `Session: ${state.sessionId || "Not started"}`;
+      nodes.heroMode.textContent = `Mode: ${getMode() === "daily" ? "Daily live video" : "Mock fallback"}`;
+      const decision = state.lastAssessment?.risk_assessment?.decision_status || state.lastSummary?.risk_assessment?.decision_status || "Pending";
+      nodes.heroDecision.textContent = `Decision: ${decision}`;
+    }
+
+    function renderSessionFacts() {
+      const room = state.roomConfig || {};
+      nodes.sessionFacts.innerHTML = `
+        <div class="detail"><span>Consent notice</span><strong>${state.consentNotice || "Start a session to load the notice."}</strong></div>
+        <div class="detail"><span>Room URL</span><strong>${room.room_url || "Not available"}</strong></div>
+        <div class="detail"><span>Recording</span><strong>${state.recordedBlob ? `Recorded ${Math.round((state.recordedBlob.size || 0) / 1024)} KB` : state.mediaRecorder?.state === "recording" ? "Recording in progress" : "Not started"}</strong></div>
+      `;
+    }
+
+    function renderMode() {
+      const mode = getMode();
+      nodes.modeBadge.textContent = mode === "daily" ? "Daily live call" : "Mock interview";
+      nodes.videoProvider.textContent = `Provider: ${state.roomConfig?.provider || "unknown"}`;
+      nodes.roomModePill.textContent = mode === "daily" ? "Daily room ready" : "Mock flow active";
+      nodes.videoNote.textContent = mode === "daily" ? "Customer sees their camera feed inside the Daily prebuilt frame." : "Mock mode stays available for offline demo runs.";
+      nodes.videoText.textContent = mode === "daily" ? "Join the Daily room, then record the browser microphone. When the call ends, the audio uploads to /session/audio/upload." : "Mock mode uses the scripted interview and remains the default fallback when no API keys are configured.";
+      document.getElementById("joinCallBtn").style.display = mode === "daily" ? "inline-flex" : "none";
+      document.getElementById("startRecordingBtn").style.display = mode === "daily" ? "inline-flex" : "none";
+      document.getElementById("stopRecordingBtn").style.display = mode === "daily" ? "inline-flex" : "none";
+      document.getElementById("endCallBtn").style.display = mode === "daily" ? "inline-flex" : "none";
+      document.getElementById("runInterviewBtn").style.display = mode === "mock" ? "inline-flex" : "none";
+      if (mode !== "daily") teardownDailyFrame();
+      renderSessionFacts();
+      updateVideoRecordingUI();
+      updateHero();
+    }
+
+    function resolveNetworkType() {
+      const raw = navigator.connection?.type || navigator.connection?.effectiveType || "";
+      if (raw === "wifi" || raw === "ethernet") return raw;
+      return ["cellular", "2g", "3g", "4g", "5g", "slow-2g"].includes(raw) ? "cellular" : "unknown";
+    }
+
+    function buildMockTranscript() {
+      const consent = "I consent to Poonawalla Fincorp collecting my audio, video, location, and application details for loan onboarding, risk assessment, and offer generation.";
+      const steps = [
+        ["agent", 0, 2800, "Hello, thank you for joining the Poonawalla Fincorp onboarding call. I will ask a few short questions to help us assess your loan eligibility and generate suitable offers."],
+        ["customer", 2801, 3600, "Sure."],
+        ["agent", 3601, 6100, "This session may be recorded for onboarding, audit, and fraud-prevention purposes. Your audio, video, location permission status, and device metadata will be used only for this application flow."],
+        ["customer", 6101, 6900, "Okay."]
+      ];
+      if (state.consentArmed) {
+        steps.push(["agent", 6901, 9900, "To continue, please say the consent statement clearly."]);
+        steps.push(["customer", 9901, 14100, consent]);
+      }
+      steps.push(
+        ["agent", 14101, 16800, "Please tell me your current employment type. Are you salaried, self-employed, running a business, or something else?"],
+        ["customer", 16801, 18200, "I am salaried."],
+        ["agent", 18201, 19700, "What is the name of your employer or business?"],
+        ["customer", 19701, 21200, "I work at Infosys Limited."],
+        ["agent", 21201, 23500, "What is your approximate monthly income in rupees? Please mention your take-home salary or average business income."],
+        ["customer", 23501, 25500, "My monthly take-home income is 62000 rupees."],
+        ["agent", 25501, 27300, "What do you need this loan for today?"],
+        ["customer", 27301, 30200, "I need the loan for home improvement and furniture."],
+        ["agent", 30201, 31800, "If you already know it, what loan amount are you looking for?"],
+        ["customer", 31801, 33200, "Around 250000 rupees."],
+        ["agent", 33201, 34700, "Do you have a preferred repayment period, such as 12, 24, or 36 months?"],
+        ["customer", 34701, 36000, "24 months would be comfortable."],
+        ["agent", 36001, 37300, "For validation, please tell me your completed age in years."],
+        ["customer", 37301, 38300, "I am 29 years old."],
+        ["agent", 38301, 41000, "Thank you. I have captured your details. We will now process your application and prepare eligible offer options if you qualify."]
+      );
+      return steps.map(([speaker, start, end, text], i) => ({ segment_id: `seg-${String(i + 1).padStart(2, "0")}`, speaker, start_ms: start, end_ms: end, text, confidence: speaker === "customer" ? .98 : .99, source_audio_uri: null }));
+    }
+
+    async function captureGeo() {
+      if (!state.sessionId) return;
+      const submit = geo => apiJson("/session/metadata", {
+        method: "POST",
+        body: JSON.stringify({
+          session_id: state.sessionId,
+          captured_at: new Date().toISOString(),
+          geo,
+          device: { user_agent: navigator.userAgent, device_type: window.innerWidth < 900 ? "mobile" : "desktop", network_type: resolveNetworkType() },
+          server_observed: { ip_address: null, received_at: new Date().toISOString() }
+        })
+      }).then(data => {
+        state.metadata = data;
+        nodes.metadataOutput.textContent = pretty(data);
+        setStatus(nodes.metadataStatus, "Metadata stored.", "success");
+      });
+      try {
+        setStatus(nodes.metadataStatus, "Requesting browser geolocation...");
+        if (!navigator.geolocation) return submit({ permission_status: "unavailable", lat: null, lng: null, accuracy_meters: null });
+        navigator.geolocation.getCurrentPosition(
+          pos => submit({ permission_status: "granted", lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy_meters: pos.coords.accuracy }).catch(e => setStatus(nodes.metadataStatus, e.message, "error")),
+          () => submit({ permission_status: "denied", lat: null, lng: null, accuracy_meters: null }).catch(e => setStatus(nodes.metadataStatus, e.message, "error")),
+          { enableHighAccuracy: true, timeout: 6000 }
+        );
+      } catch (error) {
+        setStatus(nodes.metadataStatus, error.message, "error");
+      }
+    }
+
+    function chooseRecorderType() {
+      const choices = ["audio/webm;codecs=opus", "audio/webm", "audio/wav"];
+      return choices.find(type => window.MediaRecorder?.isTypeSupported?.(type)) || "";
+    }
+
+    function chooseVideoRecorderType() {
+      const choices = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+      return choices.find(type => window.MediaRecorder?.isTypeSupported?.(type)) || "";
+    }
+
+    async function ensureCameraPreview(includeAudio = false) {
+      const constraints = {
+        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } },
+        ...(includeAudio ? { audio: true } : {})
+      };
+      if (!state.camStream) {
+        state.camStream = await navigator.mediaDevices.getUserMedia(constraints);
+      } else if (includeAudio && !state.camStream.getAudioTracks().length) {
+        state.camStream.getTracks().forEach(track => track.stop());
+        state.camStream = await navigator.mediaDevices.getUserMedia(constraints);
+      }
+      nodes.localCamPreview.srcObject = state.camStream;
+      nodes.localCamPreview.style.display = "block";
+      await new Promise(resolve => setTimeout(resolve, 600));
+      return state.camStream;
+    }
+
+    function updateVideoRecordingUI() {
+      const startButton = document.getElementById("startVideoBtn");
+      const stopButton = document.getElementById("stopVideoBtn");
+      startButton.disabled = !state.sessionId || state.videoRecording;
+      stopButton.disabled = !state.videoRecording;
+    }
+
+    function stopRecorderAsync() {
+      return new Promise(resolve => {
+        if (!state.mediaRecorder || state.mediaRecorder.state === "inactive") return resolve();
+        const done = () => { state.mediaRecorder.removeEventListener("stop", done); resolve(); };
+        state.mediaRecorder.addEventListener("stop", done);
+        state.mediaRecorder.stop();
+      });
+    }
+
+    async function startRecording() {
+      if (getMode() !== "daily") return setStatus(nodes.interviewStatus, "Recording is only used in Daily mode.", "warn");
+      try {
+        if (state.mediaRecorder?.state === "recording") return setStatus(nodes.interviewStatus, "Recording is already in progress.", "warn");
+        state.audioChunks = [];
+        state.recordedBlob = null;
+        state.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.recordedMimeType = chooseRecorderType() || "audio/webm";
+        state.mediaRecorder = new MediaRecorder(state.mediaStream, chooseRecorderType() ? { mimeType: state.recordedMimeType } : undefined);
+        state.mediaRecorder.ondataavailable = e => { if (e.data?.size) state.audioChunks.push(e.data); };
+        state.mediaRecorder.onstop = () => {
+          const mimeType = state.mediaRecorder.mimeType || state.recordedMimeType || "audio/webm";
+          state.recordedBlob = new Blob(state.audioChunks, { type: mimeType });
+          state.recordingStoppedAt = new Date().toISOString();
+          state.recordingDurationMs = state.recordingStartedAt ? Math.max(0, Date.now() - new Date(state.recordingStartedAt).getTime()) : 0;
+          state.mediaStream?.getTracks()?.forEach(t => t.stop());
+          state.mediaStream = null;
+          nodes.uploadPill.textContent = "Audio ready for upload";
+          renderSessionFacts();
+        };
+        state.recordingStartedAt = new Date().toISOString();
+        state.mediaRecorder.start(1000);
+        nodes.uploadPill.textContent = "Recording started";
+        renderSessionFacts();
+        setStatus(nodes.interviewStatus, "Browser microphone recording started.", "success");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Unable to start recording.", "error");
+      }
+    }
+
+    async function stopRecording() {
+      try {
+        await stopRecorderAsync();
+        setStatus(nodes.interviewStatus, "Recording stopped.", "success");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Unable to stop recording.", "error");
+      }
+    }
+
+    async function uploadRecording() {
+      if (!state.sessionId || !state.recordedBlob) throw new Error("No recorded audio is available to upload.");
+      const ext = state.recordedBlob.type.includes("wav") ? "wav" : "webm";
+      const form = new FormData();
+      form.append("session_id", state.sessionId);
+      form.append("participant_name", "Applicant Demo");
+      form.append("recording_started_at", state.recordingStartedAt || new Date().toISOString());
+      form.append("recording_stopped_at", state.recordingStoppedAt || new Date().toISOString());
+      form.append("duration_ms", String(Math.max(0, Math.round(state.recordingDurationMs || 0))));
+      form.append("audio", new File([state.recordedBlob], `session-audio.${ext}`, { type: state.recordedBlob.type || "audio/webm" }));
+      setStatus(nodes.interviewStatus, "Uploading audio and running STT...", "warn");
+      return apiForm("/session/audio/upload", form).then(data => {
+        state.lastTranscript = data.transcript_segments || [];
+        nodes.interviewPreview.textContent = pretty(data);
+        nodes.uploadPill.textContent = "Audio uploaded";
+        setStatus(nodes.interviewStatus, `Audio uploaded. ${data.segment_count} transcript segments finalized.`, "success");
+        return data;
+      });
+    }
+
+    function teardownDailyFrame() {
+      if (state.dailyFrame) { try { state.dailyFrame.destroy?.(); } catch (_) {} state.dailyFrame = null; }
+      state.callJoined = false;
+      nodes.dailyFrameHost.innerHTML = "";
+      nodes.videoPlaceholder.style.display = "flex";
+    }
+
+    async function joinDailyCall() {
+      if (getMode() !== "daily") return setStatus(nodes.interviewStatus, "The session is currently in mock mode.", "warn");
+      if (!state.roomConfig?.room_url) return setStatus(nodes.interviewStatus, "No Daily room URL is available.", "error");
+      const DailyFactory = window.DailyIframe || window.Daily;
+      if (!DailyFactory?.createFrame) return setStatus(nodes.interviewStatus, "Daily JS SDK did not load.", "error");
+      try {
+        if (!state.dailyFrame) {
+          state.dailyFrame = DailyFactory.createFrame(nodes.dailyFrameHost, { showLeaveButton: true, iframeStyle: { width: "100%", height: "420px", border: "0", borderRadius: "18px" } });
+          state.dailyFrame.on?.("joined-meeting", () => { state.callJoined = true; nodes.videoPlaceholder.style.display = "none"; setStatus(nodes.interviewStatus, "Joined Daily room.", "success"); });
+          state.dailyFrame.on?.("left-meeting", async () => {
+            state.callJoined = false;
+            nodes.videoPlaceholder.style.display = "flex";
+            if (state.pendingUpload && state.recordedBlob) {
+              try { await uploadRecording(); } catch (error) { setStatus(nodes.interviewStatus, error.message, "error"); }
+              state.pendingUpload = false;
+            }
+          });
+          state.dailyFrame.on?.("error", event => setStatus(nodes.interviewStatus, event?.errorMsg || "Daily call error.", "error"));
+        }
+        await state.dailyFrame.join({ url: state.roomConfig.room_url, token: state.roomConfig.room_token, userName: "Applicant Demo" });
+        nodes.videoPlaceholder.style.display = "none";
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Unable to join Daily room.", "error");
+      }
+    }
+
+    async function endCallAndUpload() {
+      try {
+        if (state.mediaRecorder?.state === "recording") await stopRecorderAsync();
+        if (state.dailyFrame) {
+          state.pendingUpload = true;
+          await state.dailyFrame.leave?.();
+          if (!state.recordedBlob) state.pendingUpload = false;
+        }
+        if (!state.dailyFrame && state.recordedBlob) await uploadRecording();
+        if (!state.recordedBlob) setStatus(nodes.interviewStatus, "Call ended. No recorded audio was available.", "warn");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Unable to end the call cleanly.", "error");
+      }
+    }
+
+    async function captureFaceFrame() {
+      try {
+        setStatus(nodes.interviewStatus, "Requesting camera access...", "warn");
+        await ensureCameraPreview(false);
+        const video = nodes.localCamPreview;
+        const canvas = nodes.frameCaptureCanvas;
+        const width = video.videoWidth || 640;
+        const height = video.videoHeight || 480;
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        const base64 = dataUrl.split(",", 2)[1] || "";
+        state.cvImageBase64 = base64;
+        nodes.capturedFramePreview.src = dataUrl;
+        nodes.capturedFramePreview.style.display = "block";
+        nodes.cvCapturePill.textContent = `Face frame captured (${Math.round(base64.length / 1024)} KB)`;
+        setStatus(nodes.interviewStatus, "Face frame captured. Next Extract Application call will hit Google Vision + Gemini.", "success");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Unable to capture frame.", "error");
+      }
+    }
+
+    async function startVideoRecording() {
+      try {
+        if (!state.sessionId) return setStatus(nodes.interviewStatus, "Start a session first.", "warn");
+        if (state.videoRecording) return setStatus(nodes.interviewStatus, "Video recording is already in progress.", "warn");
+        if (!window.MediaRecorder) return setStatus(nodes.interviewStatus, "MediaRecorder is not available in this browser.", "error");
+        await ensureCameraPreview(true);
+        state.videoChunks = [];
+        state.videoBlob = null;
+        state.videoMimeType = chooseVideoRecorderType() || "video/webm";
+        state.videoRecorder = new MediaRecorder(
+          state.camStream,
+          chooseVideoRecorderType() ? { mimeType: state.videoMimeType } : undefined
+        );
+        state.videoRecorder.ondataavailable = event => {
+          if (event.data?.size) state.videoChunks.push(event.data);
+        };
+        state.videoRecorder.start(1000);
+        state.videoRecordingStartedAt = new Date().toISOString();
+        state.videoRecording = true;
+        nodes.videoCapturePill.textContent = "Video recording...";
+        updateVideoRecordingUI();
+        setStatus(nodes.interviewStatus, "Video recording started. Click Stop & Upload Video when ready.", "success");
+      } catch (error) {
+        state.videoRecording = false;
+        updateVideoRecordingUI();
+        setStatus(nodes.interviewStatus, error.message || "Unable to start video recording.", "error");
+      }
+    }
+
+    async function stopVideoAndUpload() {
+      try {
+        if (!state.videoRecorder || state.videoRecorder.state === "inactive") {
+          return setStatus(nodes.interviewStatus, "No video recording is in progress.", "warn");
+        }
+        const recorder = state.videoRecorder;
+        const stopped = new Promise(resolve => recorder.addEventListener("stop", resolve, { once: true }));
+        recorder.stop();
+        state.videoRecording = false;
+        updateVideoRecordingUI();
+        await stopped;
+        state.videoBlob = new Blob(
+          state.videoChunks,
+          { type: recorder.mimeType || state.videoMimeType || "video/webm" }
+        );
+        const durationMs = state.videoRecordingStartedAt
+          ? Math.max(0, Date.now() - new Date(state.videoRecordingStartedAt).getTime())
+          : 0;
+        const ext = state.videoBlob.type.includes("mp4") ? "mp4" : "webm";
+        const form = new FormData();
+        form.append("session_id", state.sessionId);
+        form.append("duration_hint", `${Math.round(durationMs / 1000)}s`);
+        form.append("video", new File([state.videoBlob], `session-video.${ext}`, { type: state.videoBlob.type || "video/webm" }));
+        setStatus(nodes.interviewStatus, "Uploading video recording...", "warn");
+        const result = await apiForm("/session/video/upload", form);
+        nodes.videoCapturePill.textContent = `Video stored (${Math.round((state.videoBlob.size || 0) / 1024)} KB)`;
+        nodes.interviewPreview.textContent = pretty(result);
+        setStatus(nodes.interviewStatus, "Video uploaded successfully.", "success");
+      } catch (error) {
+        state.videoRecording = false;
+        updateVideoRecordingUI();
+        setStatus(nodes.interviewStatus, error.message || "Video upload failed.", "error");
+      }
+    }
+
+    async function startMicRecording() {
+      try {
+        if (state.micRecorder?.state === "recording") return setStatus(nodes.interviewStatus, "Mic recording is already in progress.", "warn");
+        if (!state.sessionId) return setStatus(nodes.interviewStatus, "Start a session first.", "warn");
+        state.micChunks = [];
+        state.micBlob = null;
+        state.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        state.micMimeType = chooseRecorderType() || "audio/webm";
+        state.micRecorder = new MediaRecorder(state.micStream, chooseRecorderType() ? { mimeType: state.micMimeType } : undefined);
+        state.micRecorder.ondataavailable = e => { if (e.data?.size) state.micChunks.push(e.data); };
+        state.micRecorder.onstop = () => {
+          const mimeType = state.micRecorder.mimeType || state.micMimeType || "audio/webm";
+          state.micBlob = new Blob(state.micChunks, { type: mimeType });
+          state.micStoppedAt = new Date().toISOString();
+          state.micStream?.getTracks()?.forEach(t => t.stop());
+          state.micStream = null;
+          nodes.micCapturePill.textContent = "Mic audio ready";
+        };
+        state.micStartedAt = new Date().toISOString();
+        state.micRecorder.start(1000);
+        nodes.micCapturePill.textContent = "Mic recording...";
+        setStatus(nodes.interviewStatus, "Mic recording started. Speak freely. Click Stop Mic & Upload when done.", "success");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Unable to start mic recording.", "error");
+      }
+    }
+
+    async function stopMicAndUpload() {
+      try {
+        if (state.micRecorder?.state === "recording") {
+          const stopped = new Promise(resolve => { state.micRecorder.addEventListener("stop", resolve, { once: true }); });
+          state.micRecorder.stop();
+          await stopped;
+        }
+        if (!state.micBlob) return setStatus(nodes.interviewStatus, "No mic audio to upload.", "warn");
+        if (!state.sessionId) return setStatus(nodes.interviewStatus, "No active session.", "warn");
+        setStatus(nodes.interviewStatus, "Uploading audio to /session/audio/upload → Google Speech-to-Text...", "warn");
+        const ext = state.micBlob.type.includes("wav") ? "wav" : "webm";
+        const durationMs = state.micStartedAt && state.micStoppedAt ? Math.max(0, new Date(state.micStoppedAt).getTime() - new Date(state.micStartedAt).getTime()) : 0;
+        const form = new FormData();
+        form.append("session_id", state.sessionId);
+        form.append("participant_name", "Applicant Demo");
+        form.append("recording_started_at", state.micStartedAt || new Date().toISOString());
+        form.append("recording_stopped_at", state.micStoppedAt || new Date().toISOString());
+        form.append("duration_ms", String(Math.max(0, Math.round(durationMs))));
+        form.append("audio", new File([state.micBlob], `mic-audio.${ext}`, { type: state.micBlob.type || "audio/webm" }));
+        const data = await apiForm("/session/audio/upload", form);
+        state.lastTranscript = data.transcript_segments || [];
+        nodes.interviewPreview.textContent = pretty(data);
+        nodes.micCapturePill.textContent = `STT returned ${data.segment_count ?? 0} segments`;
+        setStatus(nodes.interviewStatus, `STT upload complete. ${data.segment_count ?? 0} segments.`, "success");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message || "Mic upload failed.", "error");
+      }
+    }
+
+    async function runMockInterview() {
+      if (!state.sessionId) return;
+      try {
+        setStatus(nodes.interviewStatus, "Submitting scripted transcript...", "warn");
+        state.lastTranscript = buildMockTranscript();
+        nodes.interviewPreview.textContent = pretty(state.lastTranscript);
+        const data = await apiJson("/session/transcript/finalize", { method: "POST", body: JSON.stringify({ session_id: state.sessionId, transcript_provider: "mock", transcript_reference: null, segments: state.lastTranscript }) });
+        nodes.uploadPill.textContent = "Mock transcript submitted";
+        setStatus(nodes.interviewStatus, `Transcript finalized with ${data.segment_count} segments.`, "success");
+      } catch (error) {
+        setStatus(nodes.interviewStatus, error.message, "error");
+      }
+    }
+
+    async function extractApplication() {
+      if (!state.sessionId || !state.applicationId) return;
+      try {
+        const hasLiveFrame = Boolean(state.cvImageBase64);
+        setStatus(nodes.extractStatus, hasLiveFrame ? "Running extraction pipeline (real GCP Vision + Gemini CV path)..." : "Running extraction pipeline (mock CV result)...", "warn");
+        const body = {
+          session_id: state.sessionId,
+          application_id: state.applicationId,
+          extraction_options: { run_llm_normalization: true, run_age_mismatch_check: true }
+        };
+        if (hasLiveFrame) {
+          body.cv_image_base64 = state.cvImageBase64;
+        } else {
+          body.cv_result = { estimated_age: 30, confidence: .82, frame_ref: "mock://frame/phase4/001" };
+        }
+        const data = await apiJson("/application/extract", { method: "POST", body: JSON.stringify(body) });
+        state.lastExtract = data;
+        nodes.extractionPayload.textContent = pretty(data);
+        const draft = data.application_draft || {};
+        nodes.autofillFields.innerHTML = [
+          ["Consent", draft.consent_status],
+          ["Employment", draft.employment_type],
+          ["Employer", draft.employer_name],
+          ["Monthly income", formatCurrency(draft.monthly_income_declared)],
+          ["Loan purpose", draft.loan_purpose],
+          ["Requested amount", formatCurrency(draft.requested_amount)],
+          ["Requested tenure", draft.requested_tenure_months ? `${draft.requested_tenure_months} months` : "N/A"],
+          ["Declared age", draft.declared_age || "N/A"],
+          ["Autofill confidence", formatPercent(draft.autofill_confidence)]
+        ].map(([label, value]) => `<div class="detail"><span>${label}</span><strong>${value ?? "N/A"}</strong></div>`).join("");
+        setStatus(nodes.extractStatus, "Application autofilled.", "success");
+        showScreen("assessment");
+      } catch (error) {
+        setStatus(nodes.extractStatus, error.message, "error");
+      }
+    }
+
+    async function runAssessment() {
+      if (!state.applicationId) return;
+      try {
+        setStatus(nodes.assessmentStatus, "Running bureau, fraud, risk, rules, and offer generation...", "warn");
+        const data = await apiJson("/assessment/run", {
+          method: "POST",
+          body: JSON.stringify({
+            application_id: state.applicationId,
+            bureau_request: { mode: "synthetic", customer_ref: null },
+            assessment_options: { generate_offers: true, allow_manual_review_outcome: true }
+          })
+        });
+        state.lastAssessment = data;
+        nodes.assessmentDecision.textContent = pretty(data.risk_assessment);
+        nodes.assessmentOffer.textContent = pretty(data.offers);
+        nodes.fraudBadge.textContent = `Fraud flags: ${(data.risk_assessment.fraud_flags || []).length}`;
+        nodes.bandBadge.textContent = `Risk band: ${data.risk_assessment.risk_band}`;
+        updateHero();
+        setStatus(nodes.assessmentStatus, "Assessment completed.", "success");
+      } catch (error) {
+        setStatus(nodes.assessmentStatus, error.message, "error");
+      }
+    }
+
+    function renderSummary(summary) {
+      const application = summary.application || {};
+      const session = summary.session || {};
+      const risk = summary.risk_assessment || {};
+      const signals = summary.signals || [];
+      const offers = summary.offers || [];
+      const audit = summary.audit_events || [];
+      const evidenceMap = new Map();
+      signals.forEach(signal => (signal.evidence_ref || "").split(",").map(x => x.trim()).filter(Boolean).forEach(ref => { if (!evidenceMap.has(ref)) evidenceMap.set(ref, []); evidenceMap.get(ref).push(signal); }));
+
+      nodes.applicationPanel.innerHTML = `
+        <div class="card-head"><div><h3>Application Overview</h3><div class="sub">${application.campaign_name || "Campaign not captured"} · ${application.channel || "channel unknown"}</div></div><span class="chip ${application.consent_status === "granted" ? "success" : "bad"}">${application.consent_status || "pending"}</span></div>
+        <div class="list">
+          <div class="detail"><span>Name</span><strong>${application.full_name || "Not captured"}</strong></div>
+          <div class="detail"><span>Declared age</span><strong>${application.declared_age || "Not captured"}</strong></div>
+          <div class="detail"><span>Employment</span><strong>${application.employment_type || "Not captured"}</strong></div>
+          <div class="detail"><span>Employer</span><strong>${application.employer_name || "Not captured"}</strong></div>
+          <div class="detail"><span>Income</span><strong>${formatCurrency(application.monthly_income_declared)}</strong></div>
+          <div class="detail"><span>Purpose</span><strong>${application.loan_purpose || "Not captured"}</strong></div>
+          <div class="detail"><span>Consent time</span><strong>${formatDateTime(application.consent_timestamp)}</strong></div>
+        </div>
+        <div class="meter"><div class="meter-row"><span>Autofill confidence</span><strong>${formatPercent(application.autofill_confidence)}</strong></div><div class="track"><div class="fill" style="width:${Math.round((application.autofill_confidence || 0) * 100)}%"></div></div></div>`;
+
+      nodes.sessionPanel.innerHTML = `
+        <div class="card-head"><div><h3>Session Metadata</h3><div class="sub">Provider ${session.video_provider || "unknown"} · duration ${durationBetween(session.started_at, session.ended_at)}</div></div><span class="chip info">${session.device_type || "unknown"}</span></div>
+        <div class="list">
+          <div class="detail"><span>Session ID</span><strong>${session.session_id || "N/A"}</strong></div>
+          <div class="detail"><span>IP address</span><strong>${session.ip_address || "Unavailable"}</strong></div>
+          <div class="detail"><span>User agent</span><strong>${session.user_agent || "Not captured"}</strong></div>
+          <div class="detail"><span>Geo permission</span><strong>${session.geo_permission_status || "unknown"}</strong></div>
+          <div class="detail"><span>Coordinates</span><strong>${session.geo_lat ?? "N/A"}, ${session.geo_lng ?? "N/A"}</strong></div>
+          <div class="detail"><span>Geo accuracy</span><strong>${session.geo_accuracy_meters ? `${Math.round(session.geo_accuracy_meters)} m` : "N/A"}</strong></div>
+          <div class="detail"><span>Session window</span><strong>${formatDateTime(session.started_at)} to ${formatDateTime(session.ended_at)}</strong></div>
+          <div class="detail"><span>Recording URI</span><strong>${session.recording_uri || "No uploaded recording"}</strong></div>
+        </div>`;
+
+      nodes.riskPanel.innerHTML = `
+        <div class="card-head"><div><h3>Risk Assessment</h3><div class="sub">Decision badge, score meters, risk band, policy hits, and explanations.</div></div><div class="decision ${(risk.decision_status || "manual_review")}">${(risk.decision_status || "manual_review").replaceAll("_", " ")}</div></div>
+        <div class="chips"><span class="chip info">Risk band: ${risk.risk_band || "pending"}</span><span class="chip ${(risk.fraud_flags || []).length ? "bad" : "success"}">Fraud flags: ${(risk.fraud_flags || []).length}</span></div>
+        <div class="meter"><div class="meter-row"><span>Risk score</span><strong>${formatPercent(risk.risk_score)}</strong></div><div class="track"><div class="fill ${(risk.risk_band || "medium").replace("-", "_")}" style="width:${Math.round((risk.risk_score || 0) * 100)}%"></div></div></div>
+        <div class="meter"><div class="meter-row"><span>Propensity score</span><strong>${formatPercent(risk.propensity_score)}</strong></div><div class="track"><div class="fill" style="width:${Math.round((risk.propensity_score || 0) * 100)}%"></div></div></div>
+        <div class="list" style="margin-top:14px">
+          <div class="detail"><span>ML model available</span><strong>${risk.ml_metadata?.model_available ? "Yes" : "No"}</strong></div>
+          <div class="detail"><span>ML risk probability</span><strong>${formatPercent(risk.ml_metadata?.ml_risk_probability)}</strong></div>
+          <div class="detail"><span>ML propensity probability</span><strong>${formatPercent(risk.ml_metadata?.ml_propensity_probability)}</strong></div>
+          <div class="detail"><span>Deterministic risk</span><strong>${formatPercent(risk.ml_metadata?.deterministic_risk_score)}</strong></div>
+          <div class="detail"><span>Deterministic propensity</span><strong>${formatPercent(risk.ml_metadata?.deterministic_propensity_score)}</strong></div>
+        </div>
+        <h3 style="margin-top:18px">Policy hits</h3><div class="chips">${(risk.policy_hits || []).map(hit => `<span class="chip ${hit.severity === "hard_stop" ? "bad" : hit.severity === "warning" ? "warn" : "info"}">${hit.rule_code}</span>`).join("") || '<span class="sub">No policy hits.</span>'}</div>
+        <h3 style="margin-top:18px">Decision explanations</h3><ul>${(risk.decision_explanations || []).map(item => `<li>${item}</li>`).join("") || "<li>No explanations available.</li>"}</ul>`;
+
+      nodes.transcriptPanel.innerHTML = `
+        <div class="card-head"><div><h3>Transcript Viewer</h3><div class="sub">Scrollable transcript with timestamps, speaker labels, and highlighted extraction evidence.</div></div><span class="chip info">${(summary.transcript_segments || []).length} segments</span></div>
+        <div class="viewer">${(summary.transcript_segments || []).map(seg => {
+          const linked = evidenceMap.get(seg.segment_id) || [];
+          return `<div class="seg ${linked.length ? "highlight" : ""}"><div class="seg-head"><div><span class="speaker">${seg.speaker}</span> · ${ts(seg.start_ms)} to ${ts(seg.end_ms)}</div><div>Confidence ${formatPercent(seg.confidence)}</div></div><div>${seg.text}</div><div class="tags">${linked.map(signal => `<span class="tag ${signal.source === "stt" ? "stt" : signal.source === "cv" ? "cv" : signal.source === "llm" ? "llm" : signal.source === "rules" ? "rules" : "system"}">${signal.signal_type}</span>`).join("")}</div></div>`;
+        }).join("") || '<div class="sub">Transcript not available yet.</div>'}</div>`;
+
+      nodes.signalsPanel.innerHTML = `
+        <div class="card-head"><div><h3>Signals Panel</h3><div class="sub">Color-coded evidence from STT, CV, LLM, rules, and system checks.</div></div><span class="chip bad">${signals.filter(s => s.signal_type === "fraud_flag" || s.signal_type.includes("mismatch") || s.signal_type === "device_risk").length} flagged</span></div>
+        ${signals.length ? `<table><thead><tr><th>Signal</th><th>Source</th><th>Confidence</th><th>Evidence</th><th>Details</th></tr></thead><tbody>${signals.map(signal => `<tr class="${signal.signal_type === "fraud_flag" || signal.signal_type.includes("mismatch") || signal.signal_type === "device_risk" ? "flag" : ""}"><td><strong>${signal.signal_type}</strong></td><td><span class="source ${signal.source}">${signal.source}</span></td><td>${formatPercent(signal.confidence)}</td><td>${signal.evidence_ref || "N/A"}</td><td><code>${JSON.stringify(signal.value)}</code></td></tr>`).join("")}</tbody></table>` : '<div class="sub">No extracted signals yet.</div>'}`;
+
+      nodes.offersPanel.innerHTML = `
+        <div class="card-head"><div><h3>Offer Panel</h3><div class="sub">Amount range, tenure options, pricing, EMI tables, and rationale.</div></div><span class="chip info">${offers.length} offer(s)</span></div>
+        <div class="list">${offers.map(offer => `<div class="card" style="padding:16px;border-radius:18px;box-shadow:none;background:#f9fbff"><div class="card-head"><div><h3>Offer ${offer.offer_rank}</h3><div class="sub">${formatCurrency(offer.eligible_min_amount)} to ${formatCurrency(offer.eligible_max_amount)}</div></div><span class="chip info">${offer.offer_status || "generated"}</span></div><div class="list"><div class="detail"><span>Tenure options</span><strong>${(offer.tenure_options || []).join(", ")} months</strong></div><div class="detail"><span>Rate range</span><strong>${offer.interest_rate_range?.min_apr ?? "N/A"}% to ${offer.interest_rate_range?.max_apr ?? "N/A"}%</strong></div></div><table style="margin-top:12px"><thead><tr><th>Amount</th><th>Tenure</th><th>APR</th><th>EMI</th></tr></thead><tbody>${(offer.emi_options || []).slice(0, 6).map(item => `<tr><td>${formatCurrency(item.amount)}</td><td>${item.tenure_months} mo</td><td>${item.annual_rate}%</td><td>${formatCurrency(item.emi)}</td></tr>`).join("")}</tbody></table><h3 style="margin-top:16px">Rationale</h3><ul>${(offer.offer_rationale || []).map(reason => `<li>${reason}</li>`).join("")}</ul></div>`).join("") || '<div class="sub">No offers available for this application.</div>'}</div>`;
+
+      nodes.auditPanel.innerHTML = `
+        <div class="card-head"><div><h3>Audit Trail</h3><div class="sub">Chronological event timeline with expandable payloads.</div></div><span class="chip info">${audit.length} events</span></div>
+        <div class="timeline">${audit.map(event => `<div class="event"><div class="event-head"><div><strong>${event.event_type}</strong> · ${event.actor_type}</div><div>${formatDateTime(event.event_ts)}</div></div><div class="sub">Artifact ref: ${event.artifact_ref || "None"}</div><details style="margin-top:10px"><summary>Payload details</summary><pre class="json" style="margin-top:10px;max-height:220px">${pretty(event.payload)}</pre></details></div>`).join("") || '<div class="sub">No audit events recorded yet.</div>'}</div>`;
+    }
+
+    function renderAnalytics(data) {
+      const funnel = data?.funnel || {};
+      const metrics = data?.metrics || {};
+      const max = Math.max(...(funnel.steps || []).map(step => step.count), 1);
+      nodes.analyticsPanel.innerHTML = `
+        <div class="card-head"><div><h3>Funnel & Latency Analytics</h3><div class="sub">Operational view on conversion, automation quality, and assessment throughput.</div></div></div>
+        <div class="stats">
+          <div class="stat"><span>Avg time to offer</span><strong>${Math.round((metrics.average_time_to_offer_generated_ms || 0) / 1000)}s</strong></div>
+          <div class="stat"><span>Completion rate</span><strong>${formatPercent(metrics.session_completion_rate)}</strong></div>
+          <div class="stat"><span>Consent grant rate</span><strong>${formatPercent(metrics.consent_grant_rate)}</strong></div>
+          <div class="stat"><span>Manual review rate</span><strong>${formatPercent(metrics.manual_review_rate)}</strong></div>
+        </div>
+        <div class="card" style="padding:16px;border-radius:18px;box-shadow:none;background:#f9fbff;margin-top:16px"><h3>Funnel</h3><div class="funnel">${(funnel.steps || []).map(step => `<div class="frow"><strong>${step.label.replaceAll("_", " ")}</strong><div class="ftrack"><div class="ffill" style="width:${Math.round((step.count / max) * 100)}%"></div></div><strong>${step.count}</strong></div>`).join("") || '<div class="sub">No funnel data yet.</div>'}</div></div>
+        <div class="grid" style="margin-top:16px">
+          <div class="card col-6" style="padding:16px;border-radius:18px;box-shadow:none;background:#f9fbff"><h3>Drop-offs</h3><div class="list">${Object.entries(funnel.dropoffs || {}).map(([k, v]) => `<div class="detail"><span>${k.replaceAll("_", " ")}</span><strong>${v}</strong></div>`).join("")}</div></div>
+          <div class="card col-6" style="padding:16px;border-radius:18px;box-shadow:none;background:#f9fbff"><h3>Rejection rates by reason</h3>${(metrics.policy_rejection_rate_by_reason || []).length ? `<table><thead><tr><th>Reason</th><th>Count</th><th>Rate</th></tr></thead><tbody>${metrics.policy_rejection_rate_by_reason.map(item => `<tr><td><strong>${item.reason}</strong><div class="sub">${item.message || ""}</div></td><td>${item.count}</td><td>${formatPercent(item.rate)}</td></tr>`).join("")}</tbody></table>` : '<div class="sub">No rejection metrics available yet.</div>'}</div>
+        </div>
+        <div class="stats" style="margin-top:16px">
+          <div class="stat"><span>Fraud flag rate</span><strong>${formatPercent(metrics.fraud_flag_rate)}</strong></div>
+          <div class="stat"><span>Avg autofill confidence</span><strong>${formatPercent(metrics.average_autofill_confidence)}</strong></div>
+          <div class="stat"><span>Total assessments</span><strong>${metrics.total_assessments || 0}</strong></div>
+          <div class="stat"><span>Sessions joined</span><strong>${metrics.sessions_joined || 0}</strong></div>
+        </div>`;
+    }
+
+    async function generateLink() {
+      try {
+        setStatus(nodes.linkStatus, "Creating test link...");
+        const data = await apiJson("/admin/generate-link", { method: "POST", body: JSON.stringify({ channel: "campaign", campaign_name: "phase4-demo-pune", expires_in_minutes: 120 }) });
+        state.token = data.token;
+        nodes.tokenInput.value = data.token;
+        setStatus(nodes.linkStatus, `Generated token for ${data.full_url_path}`, "success");
+      } catch (error) {
+        setStatus(nodes.linkStatus, error.message, "error");
+      }
+    }
+
+    async function startSession() {
+      try {
+        const token = nodes.tokenInput.value.trim();
+        if (!token) throw new Error("Enter a secure token first.");
+        disconnectProgressStream();
+        setStatus(nodes.linkStatus, "Starting session...");
+        const data = await apiJson("/session/start", {
+          method: "POST",
+          body: JSON.stringify({
+            secure_token: token,
+            campaign_context: { channel: "campaign", campaign_name: "phase4-demo-pune" },
+            client_context: { entry_url: window.location.pathname + window.location.search, user_agent: navigator.userAgent, device_type: window.innerWidth < 900 ? "mobile" : "desktop" }
+          })
+        });
+        state.token = token;
+        state.sessionId = data.session_id;
+        state.applicationId = data.application_id;
+        state.roomConfig = data.room_config;
+        state.consentNotice = data.consent_notice?.display_text || "";
+        state.forceMockMode = data.room_config?.simulate_interview || data.room_config?.mock_mode || data.room_config?.provider !== "daily";
+        state.progressEvents = {};
+        nodes.progressStages.innerHTML = "";
+        nodes.sessionBootstrap.textContent = pretty(data);
+        nodes.consentState.textContent = "Consent pending";
+        renderMode();
+        connectProgressStream();
+        setStatus(nodes.linkStatus, "Session started.", "success");
+        showScreen("session");
+      } catch (error) {
+        setStatus(nodes.linkStatus, error.message, "error");
+      }
+    }
+
+    async function loadSummary() {
+      if (!state.applicationId) return;
+      setStatus(nodes.summaryStatus, "Loading operator review...");
+      const [summary, funnel, metrics] = await Promise.all([apiJson(`/application/${state.applicationId}`), apiJson("/analytics/funnel"), apiJson("/analytics/metrics")]);
+      state.lastSummary = summary;
+      state.analytics = { funnel, metrics };
+      renderSummary(summary);
+      renderAnalytics(state.analytics);
+      updateHero();
+      setStatus(nodes.summaryStatus, "Operator review loaded.", "success");
+      showScreen("review");
+    }
+
+    function openApplicationForm() {
+      const sessionId = state.lastSummary?.session?.session_id || state.sessionId;
+      if (!sessionId) {
+        setStatus(nodes.summaryStatus, "Open a session summary first to launch the application form.", "warn");
+        return;
+      }
+      window.open(`/static/form.html?session_id=${encodeURIComponent(sessionId)}`, "_blank", "noopener");
+    }
+
+    document.getElementById("generateLinkBtn").addEventListener("click", generateLink);
+    document.getElementById("startSessionBtn").addEventListener("click", startSession);
+    document.getElementById("grantConsentBtn").addEventListener("click", () => { state.consentArmed = true; nodes.consentState.textContent = "Consent script armed (adds consent lines to mock interview)"; setStatus(nodes.metadataStatus, "Consent script armed. Click Run Mock Interview to include the consent lines in the transcript.", "success"); });
+    document.getElementById("captureGeoBtn").addEventListener("click", captureGeo);
+    document.getElementById("forceMockBtn").addEventListener("click", () => { state.forceMockMode = true; renderMode(); setStatus(nodes.interviewStatus, "Switched to demo fallback mode.", "warn"); });
+    document.getElementById("joinCallBtn").addEventListener("click", joinDailyCall);
+    document.getElementById("startRecordingBtn").addEventListener("click", startRecording);
+    document.getElementById("stopRecordingBtn").addEventListener("click", stopRecording);
+    document.getElementById("endCallBtn").addEventListener("click", endCallAndUpload);
+    document.getElementById("runInterviewBtn").addEventListener("click", runMockInterview);
+    document.getElementById("captureFrameBtn").addEventListener("click", captureFaceFrame);
+    document.getElementById("startVideoBtn").addEventListener("click", startVideoRecording);
+    document.getElementById("stopVideoBtn").addEventListener("click", stopVideoAndUpload);
+    document.getElementById("recordMicBtn").addEventListener("click", startMicRecording);
+    document.getElementById("stopMicBtn").addEventListener("click", stopMicAndUpload);
+    document.getElementById("extractApplicationBtn").addEventListener("click", extractApplication);
+    document.getElementById("goAssessmentBtn").addEventListener("click", () => showScreen("assessment"));
+    document.getElementById("runAssessmentBtn").addEventListener("click", runAssessment);
+    document.getElementById("openFormBtn").addEventListener("click", openApplicationForm);
+    document.getElementById("viewSummaryBtn").addEventListener("click", () => loadSummary().catch(error => setStatus(nodes.summaryStatus, error.message, "error")));
+    document.getElementById("refreshSummaryBtn").addEventListener("click", () => loadSummary().catch(error => setStatus(nodes.summaryStatus, error.message, "error")));
+    document.getElementById("refreshAnalyticsBtn").addEventListener("click", async () => {
+      try {
+        const [funnel, metrics] = await Promise.all([apiJson("/analytics/funnel"), apiJson("/analytics/metrics")]);
+        state.analytics = { funnel, metrics };
+        renderAnalytics(state.analytics);
+        setStatus(nodes.summaryStatus, "Analytics refreshed.", "success");
+      } catch (error) {
+        setStatus(nodes.summaryStatus, error.message, "error");
+      }
+    });
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(node => node.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(node => node.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(tab.dataset.panel).classList.add("active");
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const prefilledToken = params.get("token");
+    const prefilledApplicationId = params.get("application_id");
+    if (prefilledToken) {
+      nodes.tokenInput.value = prefilledToken;
+      state.token = prefilledToken;
+      setStatus(nodes.linkStatus, "Token prefilled from URL query.", "success");
+    }
+    if (prefilledApplicationId) {
+      state.applicationId = prefilledApplicationId;
+      loadSummary().catch(error => setStatus(nodes.summaryStatus, error.message, "error"));
+    }
+
+    window.addEventListener("beforeunload", () => disconnectProgressStream());
+
+    renderMode();
+    updateHero();
+    updateVideoRecordingUI();
+  </script>
+</body>
+</html>

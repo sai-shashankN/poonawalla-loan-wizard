@@ -1,0 +1,24 @@
+{
+  "name": "ps3-video-call-onboarding",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Frontend tooling placeholder for the hackathon onboarding flow.",
+  "scripts": {
+    "dev": "vite static",
+    "build": "node scripts/vite_build.mjs",
+    "preview": "vite preview dist",
+    "verify": "powershell -ExecutionPolicy Bypass -File .\\scripts\\verify.ps1"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}

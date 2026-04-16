@@ -1,0 +1,44 @@
+{
+  "CUST-PRIME-001": {
+    "bureau_score": 782,
+    "delinquency_count": 0,
+    "active_loan_count": 2,
+    "historical_defaults": 0,
+    "bureau_vintage_months": 84
+  },
+  "CUST-STRESSED-001": {
+    "bureau_score": 485,
+    "delinquency_count": 3,
+    "active_loan_count": 4,
+    "historical_defaults": 2,
+    "bureau_vintage_months": 36
+  },
+  "CUST-THIN-001": {
+    "bureau_score": 650,
+    "delinquency_count": 0,
+    "active_loan_count": 0,
+    "historical_defaults": 0,
+    "bureau_vintage_months": 3
+  },
+  "CUST-NEARPRIME-001": {
+    "bureau_score": 620,
+    "delinquency_count": 1,
+    "active_loan_count": 3,
+    "historical_defaults": 0,
+    "bureau_vintage_months": 48
+  },
+  "CUST-NEWCREDIT-001": {
+    "bureau_score": 680,
+    "delinquency_count": 0,
+    "active_loan_count": 1,
+    "historical_defaults": 0,
+    "bureau_vintage_months": 12
+  },
+  "CUST-PRIME-002": {
+    "bureau_score": 734,
+    "delinquency_count": 0,
+    "active_loan_count": 2,
+    "historical_defaults": 0,
+    "bureau_vintage_months": 60
+  }
+}

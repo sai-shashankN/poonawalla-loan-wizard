@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poonawalla Fincorp | Application Form</title>
+  <style>
+    :root{--bg:#081325;--panel:#10213c;--panel-alt:#152947;--line:rgba(255,255,255,.08);--text:#eaf1ff;--muted:#9db0ce;--blue:#5aa0ff;--blue-strong:#2f7cf5;--green:#29b070;--amber:#e5a53a;--red:#de6767;--shadow:0 22px 48px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Trebuchet MS",sans-serif;background:radial-gradient(circle at top,#173866 0,#0c1830 42%,#081325 100%);color:var(--text)}
+    .shell{width:min(1500px,calc(100vw - 28px));margin:18px auto 32px}.hero,.panel{background:rgba(16,33,60,.9);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+    .hero{padding:24px 28px}.hero-head,.row-head,.field-head,.actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.title h1{margin:0 0 8px;font-size:clamp(1.9rem,3vw,2.6rem)}.title p{margin:0;color:var(--muted);line-height:1.6;max-width:860px}
+    .pill,.badge{display:inline-flex;align-items:center;border-radius:999px;padding:8px 12px;font-size:.8rem;font-weight:700}.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.09)}
+    .status{margin-top:16px;min-height:1.2em;color:var(--muted)}.status.success{color:var(--green)}.status.error{color:var(--red)}.status.warn{color:var(--amber)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:18px;margin-top:20px}.panel{padding:22px}
+    .panel h2,.panel h3{margin:0;color:#fff}.sub{margin-top:8px;color:var(--muted);font-size:.94rem;line-height:1.55}
+    .field-list,.evidence-list,.offer-list,.signal-list{display:grid;gap:14px;margin-top:18px}
+    .field-card,.evidence-card,.offer-card,.signal-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:16px}
+    .field-head{margin-bottom:12px}.label{font-weight:700}.meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .badge{background:rgba(90,160,255,.14);color:#b9d7ff;border:1px solid rgba(90,160,255,.24)}.badge.manual{background:rgba(41,176,112,.14);color:#a8e6c8;border-color:rgba(41,176,112,.28)}.badge.campaign{background:rgba(229,165,58,.14);color:#ffdba0;border-color:rgba(229,165,58,.28)}
+    label{display:block;margin-bottom:8px;font-weight:700;color:#d8e4ff}input,select,textarea{width:100%;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;font:inherit;background:rgba(4,12,24,.72);color:var(--text)}textarea{min-height:110px;resize:vertical}input:disabled,select:disabled,textarea:disabled{opacity:.6}
+    button{border:none;border-radius:12px;padding:11px 16px;font-size:.95rem;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--blue-strong),var(--blue));color:#fff;box-shadow:0 12px 24px rgba(47,124,245,.22)}button.secondary{background:rgba(255,255,255,.08);box-shadow:none}button.success{background:linear-gradient(135deg,#188f58,#29b070)}button.warn{background:linear-gradient(135deg,#cf8a1e,#e5a53a)}button:disabled{opacity:.52;cursor:not-allowed}
+    .footer-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+    .kv,.bar-row{display:flex;justify-content:space-between;gap:14px;align-items:center}.kv{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}.kv:last-child{border-bottom:none}.kv span:last-child{color:#fff;text-align:right;max-width:58%;word-break:break-word}
+    .bar-row{margin-top:10px;font-size:.9rem;color:#d6e2ff}.track{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin-top:8px}.fill{height:100%;background:linear-gradient(90deg,#79bcff,#2f7cf5);border-radius:inherit}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mono{font-family:Consolas,monospace;font-size:.83rem;color:#c8daff;word-break:break-word}.empty{color:var(--muted)}
+    @media (max-width:1080px){.layout{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="hero-head">
+        <div class="title">
+          <h1>Application Review Form</h1>
+          <p>Editable customer application on the left, compliance and underwriting evidence on the right. Save corrections field-by-field, confirm the application, then submit it.</p>
+        </div>
+        <div class="meta">
+          <button class="secondary" id="downloadPdfBtn">Download PDF</button>
+          <button class="secondary" id="emailCopyBtn">Email Copy to Customer</button>
+          <span class="pill" id="sessionPill">Session: Unknown</span>
+          <span class="pill" id="formStatusPill">Status: Draft</span>
+        </div>
+      </div>
+      <div class="status" id="pageStatus"></div>
+    </section>
+
+    <div class="layout">
+      <section class="panel">
+        <div class="row-head">
+          <div>
+            <h2>Editable Application</h2>
+            <div class="sub">Badges show whether a value came from the campaign, STT extraction, LLM normalization, or a prior manual correction.</div>
+          </div>
+        </div>
+        <div class="field-list" id="fieldList"></div>
+        <div class="footer-actions">
+          <button class="success" id="confirmBtn">Confirm Application</button>
+          <button class="warn" id="submitBtn">Submit Application</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row-head">
+          <div>
+            <h2>Evidence Panel</h2>
+            <div class="sub">Read-only evidence supporting the extracted form values and underwriting outcome.</div>
+          </div>
+        </div>
+        <div class="evidence-list" id="evidenceList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const FIELD_CONFIGS = [
+      { name: "full_name", label: "Full name", type: "text" },
+      { name: "declared_age", label: "Declared age", type: "number" },
+      { name: "employment_type", label: "Employment type", type: "select", options: ["salaried","self_employed","business_owner","freelancer","homemaker","retired","student","unemployed","other"] },
+      { name: "employer_name", label: "Employer name", type: "text" },
+      { name: "monthly_income_declared", label: "Monthly income declared", type: "number", step: "0.01" },
+      { name: "loan_purpose", label: "Loan purpose", type: "text" },
+      { name: "requested_amount", label: "Requested amount", type: "number", step: "0.01" },
+      { name: "requested_tenure_months", label: "Requested tenure (months)", type: "number" },
+      { name: "customer_email", label: "Customer email", type: "email" },
+      { name: "customer_mobile", label: "Customer mobile", type: "text", disabled: true },
+      { name: "consent_status", label: "Consent status", type: "select", options: ["pending","granted","declined","revoked"] },
+      { name: "consent_text", label: "Consent statement", type: "textarea" },
+      { name: "consent_timestamp", label: "Consent timestamp", type: "text" }
+    ];
+
+    const state = { sessionId: null, data: null };
+    const params = new URLSearchParams(window.location.search);
+
+    const nodes = {
+      sessionPill: document.getElementById("sessionPill"),
+      formStatusPill: document.getElementById("formStatusPill"),
+      pageStatus: document.getElementById("pageStatus"),
+      fieldList: document.getElementById("fieldList"),
+      evidenceList: document.getElementById("evidenceList"),
+      confirmBtn: document.getElementById("confirmBtn"),
+      submitBtn: document.getElementById("submitBtn"),
+      downloadPdfBtn: document.getElementById("downloadPdfBtn"),
+      emailCopyBtn: document.getElementById("emailCopyBtn")
+    };
+
+    function setStatus(message, tone = "") {
+      nodes.pageStatus.textContent = message || "";
+      nodes.pageStatus.className = tone ? `status ${tone}` : "status";
+    }
+
+    function apiJson(path, options = {}) {
+      return fetch(path, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      }).then(async response => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data?.error?.message || "Request failed");
+        return data;
+      });
+    }
+
+    function formatCurrency(value) {
+      if (value === null || value === undefined || value === "") return "N/A";
+      return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(value));
+    }
+
+    function formatPercent(value) {
+      if (value === null || value === undefined || Number.isNaN(Number(value))) return "N/A";
+      return `${Math.round(Number(value) * 100)}%`;
+    }
+
+    function formatDate(value) {
+      if (!value) return "N/A";
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+    }
+
+    function sourceBadge(source) {
+      if (!source) return `<span class="badge">Blank</span>`;
+      const labelMap = {
+        campaign_metadata: { label: "Campaign", className: "campaign" },
+        stt_extraction: { label: "STT", className: "" },
+        llm_normalization: { label: "LLM", className: "" },
+        manual_input: { label: "Manual", className: "manual" }
+      };
+      const meta = labelMap[source] || { label: source, className: "" };
+      return `<span class="badge ${meta.className}">${meta.label}</span>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+    }
+
+    function fieldInput(config, value) {
+      if (config.type === "textarea") {
+        return `<textarea id="field-${config.name}" ${config.disabled ? "disabled" : ""}>${escapeHtml(value ?? "")}</textarea>`;
+      }
+      if (config.type === "select") {
+        const options = (config.options || []).map(option => `<option value="${option}" ${option === value ? "selected" : ""}>${option}</option>`).join("");
+        return `<select id="field-${config.name}" ${config.disabled ? "disabled" : ""}><option value="">Select</option>${options}</select>`;
+      }
+      return `<input id="field-${config.name}" type="${config.type}" value="${escapeHtml(value ?? "")}" ${config.step ? `step="${config.step}"` : ""} ${config.disabled ? "disabled" : ""} />`;
+    }
+
+    function renderFields() {
+      const editable = state.data?.editable_fields || {};
+      const sources = state.data?.autofill_sources || {};
+      nodes.fieldList.innerHTML = FIELD_CONFIGS.map(config => {
+        const value = editable[config.name];
+        const saveButton = config.disabled
+          ? `<button class="secondary" disabled>Read Only</button>`
+          : `<button data-field="${config.name}">Save Correction</button>`;
+        return `
+          <div class="field-card">
+            <div class="field-head">
+              <div>
+                <div class="label">${config.label}</div>
+                <div class="sub">${config.name.replaceAll("_", " ")}</div>
+              </div>
+              <div class="meta">${sourceBadge(sources[config.name])}</div>
+            </div>
+            <label for="field-${config.name}">${config.label}</label>
+            ${fieldInput(config, value)}
+            <div class="footer-actions" style="margin-top:12px">${saveButton}</div>
+          </div>`;
+      }).join("");
+
+      nodes.fieldList.querySelectorAll("button[data-field]").forEach(button => {
+        button.addEventListener("click", async () => {
+          const fieldName = button.dataset.field;
+          const input = document.getElementById(`field-${fieldName}`);
+          const newValue = input.value;
+          const oldValue = state.data.editable_fields[fieldName];
+          try {
+            setStatus(`Saving correction for ${fieldName}...`, "warn");
+            await apiJson(`/session/${encodeURIComponent(state.sessionId)}/form/correct`, {
+              method: "POST",
+              body: JSON.stringify({ field_name: fieldName, old_value: oldValue, new_value: newValue })
+            });
+            await loadFormData();
+            setStatus(`${fieldName.replaceAll("_", " ")} updated.`, "success");
+          } catch (error) {
+            setStatus(error.message, "error");
+          }
+        });
+      });
+    }
+
+    function confidenceBar(label, value) {
+      const width = Math.max(0, Math.min(100, Math.round(Number(value || 0) * 100)));
+      return `<div><div class="bar-row"><span>${label}</span><span>${formatPercent(value)}</span></div><div class="track"><div class="fill" style="width:${width}%"></div></div></div>`;
+    }
+
+    function renderEvidence() {
+      const panel = state.data?.evidence_panel || {};
+      const alternateData = panel.alternate_data || [];
+      const offers = panel.offers || [];
+      nodes.evidenceList.innerHTML = `
+        <div class="evidence-card">
+          <h3>CV Age Estimation</h3>
+          <div class="kv"><span>Estimated age</span><span>${panel.cv_age?.estimated_age ?? "N/A"}</span></div>
+          <div class="kv"><span>Confidence</span><span>${formatPercent(panel.cv_age?.confidence)}</span></div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>STT Confidence</h3>
+          ${confidenceBar("Income", panel.stt_confidences?.income)}
+          ${confidenceBar("Employment", panel.stt_confidences?.employment)}
+          ${confidenceBar("Purpose", panel.stt_confidences?.purpose)}
+          ${confidenceBar("Consent", panel.stt_confidences?.consent)}
+        </div>
+
+        <div class="evidence-card">
+          <h3>LLM Classification</h3>
+          <div class="kv"><span>Persona</span><span>${panel.llm_classification?.persona || "N/A"}</span></div>
+          <div class="sub">${panel.llm_classification?.intent_summary || "No intent summary available."}</div>
+          <div class="signal-list" style="margin-top:12px">${(panel.llm_classification?.red_flags || []).map(flag => `<div class="signal-card">${flag}</div>`).join("") || '<div class="empty">No LLM red flags.</div>'}</div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>Fraud & Bureau</h3>
+          <div class="kv"><span>Fraud flags</span><span>${(panel.fraud_flags || []).join(", ") || "None"}</span></div>
+          <div class="kv"><span>Bureau score</span><span>${panel.bureau_summary?.score ?? "N/A"}</span></div>
+          <div class="kv"><span>Bureau tier</span><span>${panel.bureau_summary?.tier || "N/A"}</span></div>
+          <div class="kv"><span>Bureau source</span><span>${panel.bureau_summary?.source || "N/A"}</span></div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>Risk Assessment</h3>
+          <div class="kv"><span>Risk score</span><span>${formatPercent(panel.risk_assessment?.risk_score)}</span></div>
+          <div class="kv"><span>Risk band</span><span>${panel.risk_assessment?.risk_band || "N/A"}</span></div>
+          <div class="kv"><span>Decision</span><span>${panel.risk_assessment?.decision_status || "N/A"}</span></div>
+          <div class="kv"><span>ML available</span><span>${panel.risk_assessment?.ml_metadata?.model_available ? "Yes" : "No"}</span></div>
+          <div class="kv"><span>ML risk probability</span><span>${formatPercent(panel.risk_assessment?.ml_metadata?.ml_risk_probability)}</span></div>
+          <div class="kv"><span>ML propensity probability</span><span>${formatPercent(panel.risk_assessment?.ml_metadata?.ml_propensity_probability)}</span></div>
+          <div class="kv"><span>Deterministic risk</span><span>${formatPercent(panel.risk_assessment?.ml_metadata?.deterministic_risk_score)}</span></div>
+          <div class="kv"><span>Deterministic propensity</span><span>${formatPercent(panel.risk_assessment?.ml_metadata?.deterministic_propensity_score)}</span></div>
+          <div class="kv"><span>Blend weight</span><span>${panel.risk_assessment?.ml_metadata?.blend_weight ?? "N/A"}</span></div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>Offers</h3>
+          <div class="offer-list">${offers.map(offer => `
+            <div class="offer-card">
+              <div class="kv"><span>Offer ${offer.offer_rank}</span><span>${formatCurrency(offer.eligible_min_amount)} to ${formatCurrency(offer.eligible_max_amount)}</span></div>
+              <div class="kv"><span>Tenure options</span><span>${(offer.tenure_options || []).join(", ") || "N/A"} months</span></div>
+              <div class="kv"><span>APR range</span><span>${offer.interest_rate_range?.min_apr ?? "N/A"}% to ${offer.interest_rate_range?.max_apr ?? "N/A"}%</span></div>
+              <div class="sub" style="margin-top:10px">${(offer.offer_rationale || []).join(" | ") || "No rationale supplied."}</div>
+            </div>`).join("") || '<div class="empty">No offers generated yet.</div>'}</div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>Alternate Data Signals</h3>
+          <div class="signal-list">${alternateData.map(signal => `
+            <div class="signal-card">
+              <div class="kv"><span>${signal.signal_type}</span><span>${formatPercent(signal.confidence)}</span></div>
+              <div class="sub">${signal.description || signal.value_json?.description || "No description provided."}</div>
+              <div class="mono" style="margin-top:10px">${escapeHtml(JSON.stringify(signal.value_json || {}, null, 2))}</div>
+            </div>`).join("") || '<div class="empty">No alternate data signals available.</div>'}</div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>Geo & Device</h3>
+          <div class="grid2">
+            <div class="kv"><span>Latitude</span><span>${panel.geo_device?.geo_lat ?? "N/A"}</span></div>
+            <div class="kv"><span>Longitude</span><span>${panel.geo_device?.geo_lng ?? "N/A"}</span></div>
+            <div class="kv"><span>Geo accuracy</span><span>${panel.geo_device?.geo_accuracy_meters ?? "N/A"}</span></div>
+            <div class="kv"><span>Device type</span><span>${panel.geo_device?.device_type || "N/A"}</span></div>
+          </div>
+          <div class="kv"><span>IP address</span><span>${panel.geo_device?.ip_address || "N/A"}</span></div>
+        </div>
+
+        <div class="evidence-card">
+          <h3>Consent Evidence</h3>
+          <div class="kv"><span>Prompt version</span><span>${panel.consent_evidence?.prompt_version || "N/A"}</span></div>
+          <div class="kv"><span>Transcript segment</span><span>${panel.consent_evidence?.transcript_segment_id || "N/A"}</span></div>
+          <div class="kv"><span>Timestamp</span><span>${formatDate(panel.consent_evidence?.timestamp)}</span></div>
+          <div class="kv"><span>Audit checksum</span><span class="mono">${panel.consent_evidence?.checksum || "N/A"}</span></div>
+        </div>`;
+    }
+
+    function updateHeader() {
+      const formStatus = state.data?.form_status || "draft";
+      nodes.sessionPill.textContent = `Session: ${state.sessionId}`;
+      nodes.formStatusPill.textContent = `Status: ${formStatus}`;
+      nodes.submitBtn.style.display = formStatus === "confirmed" || formStatus === "submitted" ? "inline-flex" : "none";
+      nodes.submitBtn.disabled = formStatus === "submitted";
+      nodes.confirmBtn.disabled = formStatus === "submitted";
+    }
+
+    async function loadFormData() {
+      state.data = await apiJson(`/session/${encodeURIComponent(state.sessionId)}/form/data`);
+      renderFields();
+      renderEvidence();
+      updateHeader();
+    }
+
+    async function confirmForm() {
+      try {
+        setStatus("Confirming application...", "warn");
+        await apiJson(`/session/${encodeURIComponent(state.sessionId)}/form/confirm`, { method: "POST" });
+        await loadFormData();
+        setStatus("Application confirmed.", "success");
+      } catch (error) {
+        setStatus(error.message, "error");
+      }
+    }
+
+    async function submitForm() {
+      try {
+        setStatus("Submitting application...", "warn");
+        await apiJson(`/session/${encodeURIComponent(state.sessionId)}/form/submit`, { method: "POST" });
+        await loadFormData();
+        setStatus("Application submitted.", "success");
+      } catch (error) {
+        setStatus(error.message, "error");
+      }
+    }
+
+    function downloadPdf() {
+      if (!state.sessionId) return setStatus("Missing session_id in the query string.", "error");
+      window.open(`/session/${encodeURIComponent(state.sessionId)}/form/pdf`, "_blank", "noopener");
+    }
+
+    async function emailCopy() {
+      try {
+        const suggestedEmail = state.data?.editable_fields?.customer_email || "";
+        const recipientEmail = window.prompt("Email address for the form copy", suggestedEmail);
+        if (recipientEmail === null) return;
+        setStatus("Emailing PDF copy...", "warn");
+        const result = await apiJson(`/session/${encodeURIComponent(state.sessionId)}/form/email`, {
+          method: "POST",
+          body: JSON.stringify({ recipient_email: recipientEmail })
+        });
+        if (result.status === "skipped") {
+          setStatus(result.reason || "Email delivery skipped.", "warn");
+          return;
+        }
+        setStatus(`Email request finished with status: ${result.status}.`, result.status === "delivered" ? "success" : "warn");
+      } catch (error) {
+        setStatus(error.message, "error");
+      }
+    }
+
+    nodes.confirmBtn.addEventListener("click", confirmForm);
+    nodes.submitBtn.addEventListener("click", submitForm);
+    nodes.downloadPdfBtn.addEventListener("click", downloadPdf);
+    nodes.emailCopyBtn.addEventListener("click", emailCopy);
+
+    state.sessionId = params.get("session_id");
+    if (!state.sessionId) {
+      setStatus("Missing session_id in the query string.", "error");
+      nodes.confirmBtn.disabled = true;
+      nodes.submitBtn.disabled = true;
+    } else {
+      setStatus("Loading form data...", "warn");
+      loadFormData()
+        .then(() => setStatus("Form data loaded.", "success"))
+        .catch(error => setStatus(error.message, "error"));
+    }
+  </script>
+</body>
+</html>

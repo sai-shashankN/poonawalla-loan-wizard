@@ -1,0 +1,53 @@
+{
+  "trained_at": "2026-04-14T10:42:11Z",
+  "dataset_path": "C:\\Users\\LENOVO\\Specializations\\Competitions\\TenzorX_Poonawalla\\PS3_VideoCall_Onboarding\\data\\ml_training.csv",
+  "feature_list": [
+    "bureau_score",
+    "delinquency_count",
+    "active_loan_count",
+    "historical_defaults",
+    "bureau_vintage_months",
+    "synthetic_profile_tier",
+    "monthly_income_declared",
+    "declared_age",
+    "employment_type",
+    "loan_purpose",
+    "requested_amount",
+    "requested_tenure_months",
+    "geo_accuracy_meters",
+    "age_delta",
+    "stt_confidence_mean",
+    "llm_red_flag_count",
+    "fraud_signal_count"
+  ],
+  "metrics": {
+    "risk_model": {
+      "target_column": "defaulted",
+      "selected_model": "hist_gradient_boosting",
+      "candidates": {
+        "hist_gradient_boosting": {
+          "roc_auc": 0.6778,
+          "brier_score": 0.2113
+        },
+        "logistic_regression": {
+          "roc_auc": 0.6722,
+          "brier_score": 0.2205
+        }
+      }
+    },
+    "propensity_model": {
+      "target_column": "accepted_offer",
+      "selected_model": "hist_gradient_boosting",
+      "candidates": {
+        "hist_gradient_boosting": {
+          "roc_auc": 0.567,
+          "brier_score": 0.2162
+        },
+        "logistic_regression": {
+          "roc_auc": 0.5975,
+          "brier_score": 0.2429
+        }
+      }
+    }
+  }
+}

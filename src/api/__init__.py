@@ -1,0 +1,1 @@
+"""API contract package placeholder."""
