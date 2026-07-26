@@ -117,7 +117,7 @@
     <section class="screen" id="screen-review">
       <div class="card">
         <div class="card-head"><div><h2>Operator Review Console</h2><div class="sub">Professional decision review for judges and operators. Refresh to re-query the latest application summary and operational metrics.</div></div><div class="actions"><button id="openFormBtn" class="secondary">View Application Form</button><button id="refreshSummaryBtn">Refresh Summary</button><button id="refreshAnalyticsBtn" class="secondary">Refresh Analytics</button></div></div>
-        <div class="tabs"><button class="tab active" data-panel="reviewPanel">Application Review</button><button class="tab" data-panel="analyticsPanelWrap">Operations Analytics</button></div>
+        <div class="tabs"><button class="tab active" data-panel="reviewPanel">Application Review</button><button class="tab" data-panel="finguardPanelWrap">FinGuard Review</button><button class="tab" data-panel="analyticsPanelWrap">Operations Analytics</button></div>
         <div class="status" id="summaryStatus"></div>
       </div>
       <div class="panel active" id="reviewPanel">
@@ -133,6 +133,23 @@
       </div>
       <div class="panel" id="analyticsPanelWrap">
         <div class="grid"><div class="card col-12" id="analyticsPanel"></div></div>
+      </div>
+      <div class="panel" id="finguardPanelWrap">
+        <div class="grid">
+          <div class="card col-12">
+            <div class="card-head"><div><h3>FinGuard KYC & Risk Review</h3><div class="sub">Evidence-bound policy review with citation guardrails. Every recommendation requires a named human decision.</div></div><div class="actions"><button id="runFinGuardBtn">Run FinGuard Review</button></div></div>
+            <div class="status" id="finguardStatus">Run a review after loading an application.</div>
+          </div>
+          <div class="card col-8" id="finguardResult"><div class="sub">No FinGuard review has run yet.</div></div>
+          <div class="card col-4">
+            <div class="card-head"><div><h3>Human Approval</h3><div class="sub">The evidence checksum prevents stale approvals.</div></div></div>
+            <label>Reviewer ID<input id="finguardReviewer" value="demo-reviewer" maxlength="255"></label>
+            <label>Decision<select id="finguardDecision"><option value="approve">Approve</option><option value="request_information">Request information</option><option value="reject">Reject</option></select></label>
+            <label>Decision notes<textarea id="finguardNotes" rows="4">Reviewed the cited policy evidence and deterministic findings.</textarea></label>
+            <div class="actions"><button id="submitFinGuardDecisionBtn" class="secondary">Record Decision</button></div>
+          </div>
+          <div class="card col-12" id="finguardAudit"><div class="sub">The checksum-linked audit chain will appear here.</div></div>
+        </div>
       </div>
     </section>
   </div>
@@ -152,6 +169,7 @@
       lastAssessment: null,
       lastSummary: null,
       analytics: null,
+      finguardReview: null,
       dailyFrame: null,
       callJoined: false,
       mediaStream: null,
@@ -235,6 +253,12 @@
       offersPanel: document.getElementById("offersPanel"),
       auditPanel: document.getElementById("auditPanel"),
       analyticsPanel: document.getElementById("analyticsPanel"),
+      finguardResult: document.getElementById("finguardResult"),
+      finguardAudit: document.getElementById("finguardAudit"),
+      finguardStatus: document.getElementById("finguardStatus"),
+      finguardReviewer: document.getElementById("finguardReviewer"),
+      finguardDecision: document.getElementById("finguardDecision"),
+      finguardNotes: document.getElementById("finguardNotes"),
       openFormBtn: document.getElementById("openFormBtn")
     };
 
@@ -927,6 +951,59 @@
         </div>`;
     }
 
+    function renderFinGuard(review, audit = null) {
+      const findings = review?.findings || [];
+      const guardrails = review?.guardrails || {};
+      nodes.finguardResult.innerHTML = `
+        <div class="card-head"><div><h3>Review Recommendation</h3><div class="sub">Run ${review.review_run_id || "N/A"}</div></div><span class="chip ${guardrails.passed ? "success" : "warn"}">${review.status?.replaceAll("_", " ") || "unknown"}</span></div>
+        <div class="stats">
+          <div class="stat"><span>Recommendation</span><strong>${review.recommendation?.replaceAll("_", " ") || "N/A"}</strong></div>
+          <div class="stat"><span>Confidence</span><strong>${formatPercent(review.recommendation_confidence)}</strong></div>
+          <div class="stat"><span>Latency</span><strong>${review.latency_ms ?? 0} ms</strong></div>
+          <div class="stat"><span>Estimated cost</span><strong>$${Number(review.estimated_cost_usd || 0).toFixed(4)}</strong></div>
+        </div>
+        <div class="card" style="padding:16px;border-radius:18px;box-shadow:none;background:#f9fbff;margin-top:16px">
+          <h3>Evidence-bound findings</h3>
+          <div class="list">${findings.map(item => `<div class="detail"><span><strong>${item.finding_type.replaceAll("_", " ")}</strong><br><span class="sub">${item.summary}</span></span><strong>${item.severity}</strong></div>`).join("") || '<div class="sub">No adverse findings. A human decision is still required.</div>'}</div>
+        </div>
+        <details style="margin-top:16px"><summary>Policy citations and guardrail details</summary><pre class="json" style="margin-top:10px;max-height:320px">${pretty({ policy_hits: review.policy_hits, guardrails, evidence_snapshot_checksum: review.evidence_snapshot_checksum })}</pre></details>`;
+      if (audit) {
+        nodes.finguardAudit.innerHTML = `<div class="card-head"><div><h3>Immutable Review Audit</h3><div class="sub">Ordered checksum chain for review and approval activity.</div></div><span class="chip ${audit.chain_valid ? "success" : "error"}">Chain ${audit.chain_valid ? "valid" : "invalid"}</span></div><div class="timeline">${(audit.events || []).map(event => `<div class="event"><div class="event-head"><strong>${event.event_type}</strong><div>${formatDateTime(event.event_ts)}</div></div><div class="sub">${event.actor_type}: ${event.actor_id || "system"} · checksum ${String(event.checksum || "").slice(0, 12)}…</div></div>`).join("")}</div>`;
+      }
+    }
+
+    async function runFinGuardReview() {
+      if (!state.applicationId) throw new Error("Load an application before starting FinGuard.");
+      setStatus(nodes.finguardStatus, "Running evidence and policy checks...");
+      const review = await apiJson(`/finguard/reviews/${state.applicationId}`, {
+        method: "POST",
+        headers: { "Idempotency-Key": `dashboard-${state.applicationId}` }
+      });
+      state.finguardReview = review;
+      const audit = await apiJson(`/finguard/reviews/${review.review_run_id}/audit`);
+      renderFinGuard(review, audit);
+      setStatus(nodes.finguardStatus, "Review complete. A named human decision is required.", "success");
+    }
+
+    async function submitFinGuardDecision() {
+      const review = state.finguardReview;
+      if (!review) throw new Error("Run FinGuard before recording a decision.");
+      setStatus(nodes.finguardStatus, "Recording checksum-bound reviewer decision...");
+      const updated = await apiJson(`/finguard/reviews/${review.review_run_id}/decision`, {
+        method: "POST",
+        body: JSON.stringify({
+          reviewer_id: nodes.finguardReviewer.value.trim(),
+          decision: nodes.finguardDecision.value,
+          notes: nodes.finguardNotes.value.trim(),
+          evidence_snapshot_checksum: review.evidence_snapshot_checksum
+        })
+      });
+      state.finguardReview = updated;
+      const audit = await apiJson(`/finguard/reviews/${updated.review_run_id}/audit`);
+      renderFinGuard(updated, audit);
+      setStatus(nodes.finguardStatus, `Decision recorded: ${updated.status.replaceAll("_", " ")}.`, "success");
+    }
+
     async function generateLink() {
       try {
         setStatus(nodes.linkStatus, "Creating test link...");
@@ -1025,6 +1102,8 @@
         setStatus(nodes.summaryStatus, error.message, "error");
       }
     });
+    document.getElementById("runFinGuardBtn").addEventListener("click", () => runFinGuardReview().catch(error => setStatus(nodes.finguardStatus, error.message, "error")));
+    document.getElementById("submitFinGuardDecisionBtn").addEventListener("click", () => submitFinGuardDecision().catch(error => setStatus(nodes.finguardStatus, error.message, "error")));
 
     document.querySelectorAll(".tab").forEach(tab => {
       tab.addEventListener("click", () => {

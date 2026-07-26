@@ -14,3 +14,4 @@
 | `GapFixReview.md` | Post-audit gap review and closure planning | Archived |
 | `Phase10.md` | Build wiring, tests, and local hygiene cleanup | Completed 2026-04-15 |
 | `Phase11.md` | Repo polish: verification helper and submission checklist | Completed 2026-04-15 |
+| `Phase12.md` | FinGuard governed KYC/risk-review agent and 75-case evaluation pack | Completed 2026-07-26 |

@@ -29,6 +29,12 @@ REQUIRED_TABLES = {
     "loan_offer",
     "artifact",
     "audit_event",
+    "finguard_policy_document",
+    "finguard_policy_chunk",
+    "finguard_review_run",
+    "finguard_finding",
+    "finguard_approval",
+    "finguard_audit_event",
 }
 _current_connection: ContextVar["ResilientConnection | None"] = ContextVar(
     "current_connection",
@@ -183,10 +189,12 @@ async def initialize_database(
         await db.executescript(schema_path.read_text(encoding="utf-8"))
         from src.models.migrate_phase7 import migrate_phase7_schema
         from src.models.migrate_phase9 import migrate_phase9_schema
+        from src.models.migrate_finguard import migrate_finguard_schema
 
         await db.commit()
         await migrate_phase7_schema(database_url)
         await migrate_phase9_schema(database_url)
+        await migrate_finguard_schema(database_url)
 
         cursor = await db.execute("SELECT COUNT(*) AS count FROM policy_config")
         row = await cursor.fetchone()
@@ -239,6 +247,12 @@ async def verify_database_schema(database_url: str) -> dict[str, Any]:
         cursor = await db.execute("SELECT COUNT(*) AS count FROM policy_config")
         policy_row = await cursor.fetchone()
         policy_count = int(policy_row["count"]) if policy_row is not None else 0
+        cursor = await db.execute(
+            "SELECT COUNT(*) AS count FROM sqlite_master "
+            "WHERE type = 'table' AND name LIKE 'finguard_%'"
+        )
+        finguard_row = await cursor.fetchone()
+        finguard_table_count = int(finguard_row["count"]) if finguard_row is not None else 0
 
     return {
         "initialized": (
@@ -255,6 +269,7 @@ async def verify_database_schema(database_url: str) -> dict[str, Any]:
             and {"ml_available", "ml_risk_probability", "deterministic_risk_score"}.issubset(
                 risk_assessment_columns
             )
+            and finguard_table_count == 6
         ),
         "missing_tables": missing_tables,
         "policy_config_count": policy_count,
@@ -274,6 +289,8 @@ async def verify_database_schema(database_url: str) -> dict[str, Any]:
             "ml_risk_probability",
             "deterministic_risk_score",
         }.issubset(risk_assessment_columns),
+        "finguard_schema_enabled": finguard_table_count == 6,
+        "finguard_table_count": finguard_table_count,
     }
 
 
