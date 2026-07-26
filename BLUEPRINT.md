@@ -486,3 +486,26 @@ The prototype is complete only when all of the following are true:
 - `README.md` — supported providers comparison table and GCP options
 - `docs/providers.md` — GCP provider specs and credential requirements
 - `BLUEPRINT.md` — Phase 6 status and submission inventory update
+
+## Phase 12 — FinGuard Evaluation Pack (Approved 2026-07-26)
+
+Status: **COMPLETED 2026-07-26**
+
+The user approved `PLAN.md` section 17 as the execution contract. Phase 12 adds:
+
+- a governed KYC/risk-review agent that remains advisory to the deterministic lending engine;
+- versioned synthetic policy retrieval with section-level citations;
+- evidence-bound findings and strict hallucination/prompt-injection guardrails;
+- a mandatory named human decision bound to the evidence snapshot checksum;
+- checksum-chained FinGuard audit events;
+- durable review, finding, approval, policy-document, and policy-chunk records;
+- review, decision, audit, and latest-evaluation API routes;
+- exactly 75 version-controlled cases covering correctness, citations, approvals, latency, cost, fallbacks, and failures;
+- JSON/Markdown evaluation artifacts and reviewer-facing documentation.
+
+Acceptance criteria are the full criteria in `PLAN.md` section 17.11. Existing submission-deck changes are user-owned and must remain untouched.
+
+Completion evidence: six additive database tables, four governed review API capabilities, a
+reviewer-facing dashboard, exactly 75 version-controlled cases, `75/75` passing evaluation
+results, and a clean repository verification run. See `docs/finguard.md` and the generated
+artifacts under `artifacts/`.

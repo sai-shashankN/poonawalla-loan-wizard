@@ -16,6 +16,9 @@ __pycache__/
 venv/
 env/
 .pytest_cache/
+.pytest-tmp/
+tests/.pytest-tmp/
+tests/.tmp/
 pytest-cache-files-*/
 .coverage
 .coverage.*

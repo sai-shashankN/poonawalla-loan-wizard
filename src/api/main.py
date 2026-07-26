@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from src.api.routes import admin, analytics, application, form, progress, session, video
+from src.api.routes import admin, analytics, application, finguard, form, progress, session, video
 from src.config.settings import get_settings
 from src.models.database import initialize_database, verify_database_schema
 from src.services.provider_factory import describe_provider_modes
@@ -74,6 +74,7 @@ app.include_router(video.router)
 app.include_router(application.router)
 app.include_router(form.router)
 app.include_router(progress.router)
+app.include_router(finguard.router)
 
 
 @app.get("/", include_in_schema=False)

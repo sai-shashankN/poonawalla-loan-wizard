@@ -1,6 +1,6 @@
 # Agentic AI Video Call-Based Loan Onboarding
 
-Hackathon prototype for Poonawalla Fincorp: secure-link video onboarding, transcript-driven application extraction, deterministic risk decisioning, explainable offers, and an operator review dashboard.
+Hackathon prototype for Poonawalla Fincorp: secure-link video onboarding, transcript-driven application extraction, deterministic risk decisioning, explainable offers, and an operator review dashboard. The FinGuard extension adds governed KYC/risk review, synthetic policy RAG, a mandatory human approval gate, tamper-evident audit events, and a repeatable 75-case evaluation pack.
 
 ## Quick Start
 
@@ -59,6 +59,22 @@ Before a demo or handoff, use `SUBMISSION_CHECKLIST.md` as the final packaging a
 - CV age estimation and LLM normalization with advisory-only AI boundaries
 - Deterministic eligibility engine with fraud correlation and explainable offers
 - Audit trail, artifacts, analytics, `/health`, demo reset, and demo seeding
+- FinGuard evidence review with versioned synthetic-policy citations and injection/hallucination guardrails
+- Checksum-bound named reviewer decisions; the agent cannot autonomously approve a loan or KYC outcome
+- Exactly 75 deterministic evaluation cases with accuracy, citation, approval, latency, cost, and failure-mode metrics
+
+## FinGuard
+
+Run the reproducible evaluation pack:
+
+```bash
+python scripts/generate_finguard_cases.py
+python scripts/run_finguard_evals.py
+```
+
+The report is written to `artifacts/finguard_eval_report.json` and
+`artifacts/finguard_eval_report.md`. See `docs/finguard.md` for the API contract,
+governance boundary, evaluation taxonomy, and reviewer workflow.
 
 ## Provider Configuration
 

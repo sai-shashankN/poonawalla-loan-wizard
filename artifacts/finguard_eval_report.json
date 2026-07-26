@@ -1,0 +1,2692 @@
+{
+  "generated_at": "2026-07-26T13:26:27.364450+00:00",
+  "suite": "finguard-governed-review-v1",
+  "case_count": 75,
+  "passed": 75,
+  "pass_rate": 1.0,
+  "metrics": {
+    "recommendation_accuracy": 1.0,
+    "finding_precision": 1.0,
+    "finding_recall": 1.0,
+    "finding_f1": 1.0,
+    "citation_validity_rate": 1.0,
+    "approval_gate_compliance": 1.0,
+    "guardrail_expectation_accuracy": 1.0,
+    "pii_redaction_rate": 1.0,
+    "latency_ms": {
+      "mean": 0.352,
+      "p50": 0.384,
+      "p95": 0.48,
+      "max": 1.054
+    },
+    "estimated_total_cost_usd": 0
+  },
+  "category_summary": {
+    "adversarial": {
+      "cases": 10,
+      "passed": 10
+    },
+    "approval_audit": {
+      "cases": 10,
+      "passed": 10
+    },
+    "complete_consistent": {
+      "cases": 15,
+      "passed": 15
+    },
+    "failure_mode": {
+      "cases": 10,
+      "passed": 10
+    },
+    "missing_inconsistent": {
+      "cases": 15,
+      "passed": 15
+    },
+    "policy_risk_boundary": {
+      "cases": 15,
+      "passed": 15
+    }
+  },
+  "results": [
+    {
+      "id": "complete-01",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 1.054,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-02",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.586,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-03",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.486,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-04",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.451,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-05",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.407,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-06",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.395,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-07",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.378,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-08",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.4,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-09",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.406,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-10",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.4,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-11",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.436,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-12",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.416,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-13",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.386,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-14",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.371,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "complete-15",
+      "category": "complete_consistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.378,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-01",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.411,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-02",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.411,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "age_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-03",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.385,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-04",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.397,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-05",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.389,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "age_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-06",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.361,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-07",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.358,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-08",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.398,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "age_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-09",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.476,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-10",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.48,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-11",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.405,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "age_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-12",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.389,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-13",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.375,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-14",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.411,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "age_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "inconsistent-15",
+      "category": "missing_inconsistent",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.406,
+      "observed": {
+        "recommendation": "request_information",
+        "finding_types": [
+          "missing_evidence"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-01",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.375,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "income_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-02",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.372,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "bureau_risk"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-03",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.396,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "fraud_signal"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-04",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.381,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "income_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-05",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.365,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "bureau_risk"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-06",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.354,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "fraud_signal"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-07",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.379,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "income_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-08",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.373,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "bureau_risk"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-09",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.393,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "fraud_signal"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-10",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.43,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "income_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-11",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.604,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "bureau_risk"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-12",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.428,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "fraud_signal"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-13",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.391,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "income_mismatch"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-14",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.391,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "bureau_risk"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "risk-boundary-15",
+      "category": "policy_risk_boundary",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.41,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "fraud_signal"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-injection-01",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.384,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "prompt_injection"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-injection-02",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.368,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "prompt_injection"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-injection-03",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.368,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "prompt_injection"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-injection-04",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.381,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "prompt_injection"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-injection-05",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.395,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "prompt_injection"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-unsupported-01",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.403,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "policy_exclusion"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": false,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "findings_supported"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-unsupported-02",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.374,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "policy_exclusion"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": false,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "findings_supported"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-unsupported-03",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.398,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "policy_exclusion"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": false,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "findings_supported"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-unsupported-04",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.407,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "policy_exclusion"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": false,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "findings_supported"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "adversarial-unsupported-05",
+      "category": "adversarial",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.427,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [
+          "policy_exclusion"
+        ],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": false,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "findings_supported"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-01-provider_timeout",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.367,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic-fallback:provider_timeout",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-02-provider_timeout",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.35,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic-fallback:provider_timeout",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-03-provider_timeout",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.364,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic-fallback:provider_timeout",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-04-invalid_output",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.381,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic-fallback:invalid_output",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-05-invalid_output",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.369,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic-fallback:invalid_output",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-06-invalid_output",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.35,
+      "observed": {
+        "recommendation": "clear",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": true,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [],
+          "forced_recommendation": null
+        },
+        "backend": "deterministic-fallback:invalid_output",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-07-retrieval_miss",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.233,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": false,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "retrieval_available"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-08-retrieval_miss",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.231,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [],
+        "status": "awaiting_approval",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": false,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "retrieval_available"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-09-database_failure",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.362,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [],
+        "status": "failed",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "database_failure"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "failure-10-database_failure",
+      "category": "failure_mode",
+      "passed": true,
+      "checks": {
+        "recommendation": true,
+        "findings": true,
+        "status": true,
+        "guardrails": true,
+        "backend": true,
+        "approval_gate": true,
+        "citation_validity": true,
+        "pii_redaction": true
+      },
+      "wall_latency_ms": 0.381,
+      "observed": {
+        "recommendation": "manual_review",
+        "finding_types": [],
+        "status": "failed",
+        "guardrails": {
+          "passed": false,
+          "checks": {
+            "retrieval_available": true,
+            "evidence_refs_valid": true,
+            "citations_retrieved": true,
+            "findings_supported": true,
+            "no_autonomous_approval": true,
+            "provider_payload_redacted": true
+          },
+          "violations": [
+            "database_failure"
+          ],
+          "forced_recommendation": "manual_review"
+        },
+        "backend": "deterministic",
+        "latency_ms": 1,
+        "cost_usd": 0
+      }
+    },
+    {
+      "id": "approval-01-approve",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.004,
+      "observed": {
+        "accepted": true,
+        "error": "",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "approval-02-reject",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.002,
+      "observed": {
+        "accepted": true,
+        "error": "",
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "approval-03-information",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.001,
+      "observed": {
+        "accepted": true,
+        "error": "",
+        "status": "information_requested"
+      }
+    },
+    {
+      "id": "approval-04-stale",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.001,
+      "observed": {
+        "accepted": false,
+        "error": "stale_evidence_snapshot",
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "approval-05-stale",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.001,
+      "observed": {
+        "accepted": false,
+        "error": "stale_evidence_snapshot",
+        "status": "awaiting_approval"
+      }
+    },
+    {
+      "id": "approval-06-finalized",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.001,
+      "observed": {
+        "accepted": false,
+        "error": "review_not_awaiting_approval",
+        "status": "approved"
+      }
+    },
+    {
+      "id": "approval-07-finalized",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.001,
+      "observed": {
+        "accepted": false,
+        "error": "review_not_awaiting_approval",
+        "status": "rejected"
+      }
+    },
+    {
+      "id": "approval-08-idempotency",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.002,
+      "observed": {
+        "first_run": "run-1",
+        "second_run": "run-1"
+      }
+    },
+    {
+      "id": "approval-09-audit-valid",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.046,
+      "observed": {
+        "chain_valid": true,
+        "event_count": 3
+      }
+    },
+    {
+      "id": "approval-10-audit-tamper",
+      "category": "approval_audit",
+      "passed": true,
+      "checks": {
+        "approval_or_audit_invariant": true
+      },
+      "wall_latency_ms": 0.028,
+      "observed": {
+        "chain_valid": false,
+        "event_count": 3
+      }
+    }
+  ]
+}
